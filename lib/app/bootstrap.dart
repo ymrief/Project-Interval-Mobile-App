@@ -7,11 +7,13 @@ import 'package:interval_app/core/time/time_utils.dart';
 /// Titik masuk bersama untuk kedua flavor; yang berbeda hanya [env].
 Future<void> bootstrap(Env env) async {
   WidgetsFlutterBinding.ensureInitialized();
-  // Database timezone dan data format tanggal Indonesia harus siap sebelum
-  // layar mana pun membaca waktu.
   await initTimeSupport();
   runApp(
     ProviderScope(
+      // Riverpod 3 mengulang otomatis provider yang gagal. Untuk aplikasi ini
+      // pengulangan diam-diam tidak diinginkan: kegagalan harus tampil dengan
+      // tombol "Coba lagi" yang dikendalikan pengguna.
+      retry: (retryCount, error) => null,
       overrides: [envProvider.overrideWithValue(env)],
       child: const IntervalApp(),
     ),

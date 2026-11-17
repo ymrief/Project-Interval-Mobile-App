@@ -2,18 +2,39 @@ import 'package:dio/dio.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:interval_app/core/config/env.dart';
 import 'package:interval_app/core/network/api_client.dart';
+import 'package:interval_app/core/network/auth_interceptor.dart';
+import 'package:interval_app/core/network/session_expired_signal.dart';
+import 'package:interval_app/core/network/token_refresher.dart';
+import 'package:interval_app/core/storage/token_storage.dart';
 
-/// Tahap 3 menambahkan interceptor Bearer di sini. Refresh token memakai
-/// instance Dio terpisah tanpa interceptor, agar tidak terjadi putaran tak berujung.
+// Fungsi (bukan provider) supaya tiap Dio mendapat instance BaseOptions sendiri.
+BaseOptions _baseOptions(Env env) => BaseOptions(
+  baseUrl: env.baseUrl,
+  connectTimeout: const Duration(seconds: 10),
+  sendTimeout: const Duration(seconds: 15),
+  receiveTimeout: const Duration(seconds: 20),
+  headers: {Headers.acceptHeader: Headers.jsonContentType},
+);
+
+final tokenRefresherProvider = Provider<TokenRefresher>((ref) {
+  // Dio terpisah TANPA interceptor: refresh yang mendapat 401 tidak boleh
+  // memicu refresh lagi.
+  final bareDio = Dio(_baseOptions(ref.watch(envProvider)));
+  ref.onDispose(bareDio.close);
+  return TokenRefresher(
+    store: ref.watch(authTokenStoreProvider),
+    client: ApiClient(bareDio),
+    onSessionExpired: ref.watch(sessionExpiredSignalProvider).fire,
+  );
+});
+
 final dioProvider = Provider<Dio>((ref) {
-  final env = ref.watch(envProvider);
-  final dio = Dio(
-    BaseOptions(
-      baseUrl: env.baseUrl,
-      connectTimeout: const Duration(seconds: 10),
-      sendTimeout: const Duration(seconds: 15),
-      receiveTimeout: const Duration(seconds: 20),
-      headers: {Headers.acceptHeader: Headers.jsonContentType},
+  final dio = Dio(_baseOptions(ref.watch(envProvider)));
+  dio.interceptors.add(
+    AuthInterceptor(
+      dio: dio,
+      store: ref.watch(authTokenStoreProvider),
+      refresher: ref.watch(tokenRefresherProvider),
     ),
   );
   ref.onDispose(dio.close);

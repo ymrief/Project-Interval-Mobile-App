@@ -97,6 +97,12 @@ class ApiClient {
 /// Dipisah sebagai fungsi publik supaya bisa dipakai interceptor di Tahap 3
 /// dan diuji sendiri.
 ApiFailure mapDioException(DioException e) {
+
+  // Interceptor (mis. refresh token gagal) bisa menyelipkan ApiFailure yang
+  // sudah jadi; teruskan apa adanya, jangan dipetakan ulang.
+  final inner = e.error;
+  if (inner is ApiFailure) return inner;
+
   switch (e.type) {
     case DioExceptionType.connectionTimeout:
     case DioExceptionType.sendTimeout:

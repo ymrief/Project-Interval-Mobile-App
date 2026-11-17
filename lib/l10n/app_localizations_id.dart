@@ -69,4 +69,86 @@ class AppLocalizationsId extends AppLocalizations {
   @override
   String get failureUnknown =>
       'Terjadi kesalahan yang tidak terduga. Coba lagi.';
+
+  @override
+  String get authLoginTitle => 'Masuk';
+
+  @override
+  String get authRegisterTitle => 'Daftar';
+
+  @override
+  String get authEmailLabel => 'Email';
+
+  @override
+  String get authPasswordLabel => 'Kata sandi';
+
+  @override
+  String get authFullNameLabel => 'Nama lengkap';
+
+  @override
+  String get authLoginButton => 'Masuk';
+
+  @override
+  String get authRegisterButton => 'Daftar';
+
+  @override
+  String get authShowPassword => 'Tampilkan kata sandi';
+
+  @override
+  String get authHidePassword => 'Sembunyikan kata sandi';
+
+  @override
+  String get authGoToRegister => 'Belum punya akun? Daftar';
+
+  @override
+  String get authGoToLogin => 'Sudah punya akun? Masuk';
+
+  @override
+  String get authSessionExpired =>
+      'Sesi Anda telah berakhir. Silakan masuk kembali.';
+
+  @override
+  String get authLoginInvalidCredentials => 'Email atau kata sandi salah.';
+
+  @override
+  String get authLoginDeactivated => 'Akun Anda sudah dinonaktifkan.';
+
+  @override
+  String get authRegisterCreatedSignInFailed =>
+      'Akun berhasil dibuat, tetapi masuk otomatis gagal. Silakan masuk.';
+
+  @override
+  String get authEmailAlreadyRegistered => 'Email ini sudah terdaftar.';
+
+  @override
+  String get authValidationRequired => 'Wajib diisi.';
+
+  @override
+  String get authValidationEmail => 'Format email tidak valid.';
+
+  @override
+  String get authValidationEmailTooLong => 'Email maksimal 150 karakter.';
+
+  @override
+  String get authValidationFullName =>
+      'Nama lengkap harus 2 sampai 100 karakter.';
+
+  @override
+  String get authValidationPassword => 'Kata sandi harus 8 sampai 72 karakter.';
+
+  @override
+  String get homeTitle => 'Beranda';
+
+  @override
+  String homeGreeting(String name) {
+    return 'Halo, $name';
+  }
+
+  @override
+  String homeTimezone(String timezone) {
+    return 'Zona waktu: $timezone';
+  }
+
+  @override
+  String get homeLogout => 'Keluar';
 }

@@ -1,0 +1,125 @@
+import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:interval_app/core/config/env.dart';
+import 'package:interval_app/core/storage/auth_tokens.dart';
+import 'package:interval_app/core/storage/token_storage.dart';
+import 'package:interval_app/features/auth/data/auth_repository.dart';
+import 'package:interval_app/features/auth/domain/session_state.dart';
+import 'package:interval_app/features/auth/presentation/session_controller.dart';
+import 'package:interval_app/l10n/app_localizations.dart';
+import 'package:material_ui/material_ui.dart';
+
+class HomeScreen extends ConsumerWidget {
+  const HomeScreen({super.key});
+
+  @override
+  Widget build(BuildContext context, WidgetRef ref) {
+    final l10n = AppLocalizations.of(context);
+    final session = ref.watch(sessionProvider);
+    final user = session is SessionAuthenticated ? session.user : null;
+    final env = ref.watch(envProvider);
+
+    return Scaffold(
+      appBar: AppBar(
+        title: Text(l10n.homeTitle),
+        actions: [
+          IconButton(
+            tooltip: l10n.homeLogout,
+            icon: const Icon(Icons.logout),
+            onPressed: () => ref.read(sessionProvider.notifier).signOut(),
+          ),
+        ],
+      ),
+      body: ListView(
+        padding: const EdgeInsets.all(24),
+        children: [
+          if (user != null) ...[
+            Text(
+              l10n.homeGreeting(user.fullName),
+              style: Theme.of(context).textTheme.headlineSmall,
+            ),
+            const SizedBox(height: 8),
+            Text(l10n.homeTimezone(user.timezone)),
+          ],
+          if (env.isDev) ...[
+            const SizedBox(height: 32),
+            const _DevTools(),
+          ],
+        ],
+      ),
+    );
+  }
+}
+
+/// Alat uji khusus dev (teks sengaja tidak dilokalisasi). Access token hanya
+/// berlaku 15 menit, jadi tanpa ini refresh token sulit diuji manual.
+class _DevTools extends ConsumerStatefulWidget {
+  const _DevTools();
+
+  @override
+  ConsumerState<_DevTools> createState() => _DevToolsState();
+}
+
+class _DevToolsState extends ConsumerState<_DevTools> {
+  String _result = '';
+
+  Future<void> _corruptAccessToken() async {
+    final store = ref.read(authTokenStoreProvider);
+    final current = store.current;
+    if (current == null) return;
+    await store.save(
+      AuthTokens(accessToken: 'token-rusak', refreshToken: current.refreshToken),
+    );
+    if (mounted) {
+      setState(() => _result = 'Access token dirusak. Sekarang jalankan 3 panggilan bersamaan.');
+    }
+  }
+
+  Future<void> _threeConcurrentCalls() async {
+    final store = ref.read(authTokenStoreProvider);
+    final repo = ref.read(authRepositoryProvider);
+    final before = store.current?.refreshToken;
+
+    final results = await Future.wait(
+      List.generate(
+        3,
+            (_) => repo.fetchMe().then((_) => true).catchError((_) => false),
+      ),
+    );
+
+    final ok = results.where((r) => r).length;
+    final rotated = store.current?.refreshToken != before;
+    if (mounted) {
+      setState(() => _result =
+      '$ok dari 3 berhasil. Refresh token berganti: ${rotated ? 'ya' : 'tidak'}.');
+    }
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    return Card(
+      child: Padding(
+        padding: const EdgeInsets.all(16),
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            Text('Dev tools', style: Theme.of(context).textTheme.titleMedium),
+            const SizedBox(height: 12),
+            OutlinedButton(
+              onPressed: _corruptAccessToken,
+              child: const Text('1. Rusak access token'),
+            ),
+            const SizedBox(height: 8),
+            OutlinedButton(
+              onPressed: _threeConcurrentCalls,
+              child: const Text('2. Panggil /users/me 3x bersamaan'),
+            ),
+            if (_result.isNotEmpty) ...[
+              const SizedBox(height: 12),
+              Text(_result),
+            ],
+          ],
+        ),
+      ),
+    );
+  }
+}

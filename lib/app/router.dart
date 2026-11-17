@@ -1,0 +1,48 @@
+import 'package:flutter/foundation.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:go_router/go_router.dart';
+import 'package:interval_app/app/routes.dart';
+import 'package:interval_app/features/auth/domain/session_state.dart';
+import 'package:interval_app/features/auth/presentation/login_screen.dart';
+import 'package:interval_app/features/auth/presentation/register_screen.dart';
+import 'package:interval_app/features/auth/presentation/session_controller.dart';
+import 'package:interval_app/features/auth/presentation/splash_screen.dart';
+import 'package:interval_app/features/dashboard/presentation/home_screen.dart';
+
+/// Aturan arah berdasarkan sesi. Fungsi murni agar mudah diuji.
+/// Mengembalikan null bila posisi sekarang sudah benar.
+String? sessionRedirect(SessionState session, String location) {
+  const authPaths = {AppRoutes.login, AppRoutes.register};
+  return switch (session) {
+    SessionLoading() || SessionRestoreFailed() =>
+    location == AppRoutes.splash ? null : AppRoutes.splash,
+    SessionUnauthenticated() =>
+    authPaths.contains(location) ? null : AppRoutes.login,
+    SessionAuthenticated() =>
+    (location == AppRoutes.splash || authPaths.contains(location))
+        ? AppRoutes.home
+        : null,
+  };
+}
+
+final routerProvider = Provider<GoRouter>((ref) {
+  // Router dipicu ulang setiap kali sesi berubah, lalu redirect dievaluasi lagi.
+  final refresh = ValueNotifier<int>(0);
+  ref.onDispose(refresh.dispose);
+  ref.listen(sessionProvider, (_, _) => refresh.value++);
+
+  final router = GoRouter(
+    initialLocation: AppRoutes.splash,
+    refreshListenable: refresh,
+    redirect: (context, state) =>
+        sessionRedirect(ref.read(sessionProvider), state.matchedLocation),
+    routes: [
+      GoRoute(path: AppRoutes.splash, builder: (_, _) => const SplashScreen()),
+      GoRoute(path: AppRoutes.login, builder: (_, _) => const LoginScreen()),
+      GoRoute(path: AppRoutes.register, builder: (_, _) => const RegisterScreen()),
+      GoRoute(path: AppRoutes.home, builder: (_, _) => const HomeScreen()),
+    ],
+  );
+  ref.onDispose(router.dispose);
+  return router;
+});

@@ -189,6 +189,156 @@ abstract class AppLocalizations {
   /// In id, this message translates to:
   /// **'Terjadi kesalahan yang tidak terduga. Coba lagi.'**
   String get failureUnknown;
+
+  /// No description provided for @authLoginTitle.
+  ///
+  /// In id, this message translates to:
+  /// **'Masuk'**
+  String get authLoginTitle;
+
+  /// No description provided for @authRegisterTitle.
+  ///
+  /// In id, this message translates to:
+  /// **'Daftar'**
+  String get authRegisterTitle;
+
+  /// No description provided for @authEmailLabel.
+  ///
+  /// In id, this message translates to:
+  /// **'Email'**
+  String get authEmailLabel;
+
+  /// No description provided for @authPasswordLabel.
+  ///
+  /// In id, this message translates to:
+  /// **'Kata sandi'**
+  String get authPasswordLabel;
+
+  /// No description provided for @authFullNameLabel.
+  ///
+  /// In id, this message translates to:
+  /// **'Nama lengkap'**
+  String get authFullNameLabel;
+
+  /// No description provided for @authLoginButton.
+  ///
+  /// In id, this message translates to:
+  /// **'Masuk'**
+  String get authLoginButton;
+
+  /// No description provided for @authRegisterButton.
+  ///
+  /// In id, this message translates to:
+  /// **'Daftar'**
+  String get authRegisterButton;
+
+  /// No description provided for @authShowPassword.
+  ///
+  /// In id, this message translates to:
+  /// **'Tampilkan kata sandi'**
+  String get authShowPassword;
+
+  /// No description provided for @authHidePassword.
+  ///
+  /// In id, this message translates to:
+  /// **'Sembunyikan kata sandi'**
+  String get authHidePassword;
+
+  /// No description provided for @authGoToRegister.
+  ///
+  /// In id, this message translates to:
+  /// **'Belum punya akun? Daftar'**
+  String get authGoToRegister;
+
+  /// No description provided for @authGoToLogin.
+  ///
+  /// In id, this message translates to:
+  /// **'Sudah punya akun? Masuk'**
+  String get authGoToLogin;
+
+  /// No description provided for @authSessionExpired.
+  ///
+  /// In id, this message translates to:
+  /// **'Sesi Anda telah berakhir. Silakan masuk kembali.'**
+  String get authSessionExpired;
+
+  /// No description provided for @authLoginInvalidCredentials.
+  ///
+  /// In id, this message translates to:
+  /// **'Email atau kata sandi salah.'**
+  String get authLoginInvalidCredentials;
+
+  /// No description provided for @authLoginDeactivated.
+  ///
+  /// In id, this message translates to:
+  /// **'Akun Anda sudah dinonaktifkan.'**
+  String get authLoginDeactivated;
+
+  /// No description provided for @authRegisterCreatedSignInFailed.
+  ///
+  /// In id, this message translates to:
+  /// **'Akun berhasil dibuat, tetapi masuk otomatis gagal. Silakan masuk.'**
+  String get authRegisterCreatedSignInFailed;
+
+  /// No description provided for @authEmailAlreadyRegistered.
+  ///
+  /// In id, this message translates to:
+  /// **'Email ini sudah terdaftar.'**
+  String get authEmailAlreadyRegistered;
+
+  /// No description provided for @authValidationRequired.
+  ///
+  /// In id, this message translates to:
+  /// **'Wajib diisi.'**
+  String get authValidationRequired;
+
+  /// No description provided for @authValidationEmail.
+  ///
+  /// In id, this message translates to:
+  /// **'Format email tidak valid.'**
+  String get authValidationEmail;
+
+  /// No description provided for @authValidationEmailTooLong.
+  ///
+  /// In id, this message translates to:
+  /// **'Email maksimal 150 karakter.'**
+  String get authValidationEmailTooLong;
+
+  /// No description provided for @authValidationFullName.
+  ///
+  /// In id, this message translates to:
+  /// **'Nama lengkap harus 2 sampai 100 karakter.'**
+  String get authValidationFullName;
+
+  /// No description provided for @authValidationPassword.
+  ///
+  /// In id, this message translates to:
+  /// **'Kata sandi harus 8 sampai 72 karakter.'**
+  String get authValidationPassword;
+
+  /// No description provided for @homeTitle.
+  ///
+  /// In id, this message translates to:
+  /// **'Beranda'**
+  String get homeTitle;
+
+  /// No description provided for @homeGreeting.
+  ///
+  /// In id, this message translates to:
+  /// **'Halo, {name}'**
+  String homeGreeting(String name);
+
+  /// No description provided for @homeTimezone.
+  ///
+  /// In id, this message translates to:
+  /// **'Zona waktu: {timezone}'**
+  String homeTimezone(String timezone);
+
+  /// No description provided for @homeLogout.
+  ///
+  /// In id, this message translates to:
+  /// **'Keluar'**
+  String get homeLogout;
 }
 
 class _AppLocalizationsDelegate
