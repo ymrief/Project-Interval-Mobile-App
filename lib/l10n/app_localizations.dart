@@ -111,6 +111,84 @@ abstract class AppLocalizations {
   /// In id, this message translates to:
   /// **'Alamat server: {url}'**
   String envBaseUrlLabel(String url);
+
+  /// No description provided for @commonLoading.
+  ///
+  /// In id, this message translates to:
+  /// **'Memuat…'**
+  String get commonLoading;
+
+  /// No description provided for @commonRetry.
+  ///
+  /// In id, this message translates to:
+  /// **'Coba lagi'**
+  String get commonRetry;
+
+  /// No description provided for @failureValidation.
+  ///
+  /// In id, this message translates to:
+  /// **'Data yang Anda isi belum valid. Periksa kembali isian Anda.'**
+  String get failureValidation;
+
+  /// No description provided for @failureBadRequest.
+  ///
+  /// In id, this message translates to:
+  /// **'Permintaan tidak dapat diproses. Coba lagi nanti.'**
+  String get failureBadRequest;
+
+  /// No description provided for @failureUnauthorized.
+  ///
+  /// In id, this message translates to:
+  /// **'Sesi Anda telah berakhir. Silakan masuk kembali.'**
+  String get failureUnauthorized;
+
+  /// No description provided for @failureForbidden.
+  ///
+  /// In id, this message translates to:
+  /// **'Anda tidak memiliki akses untuk tindakan ini.'**
+  String get failureForbidden;
+
+  /// No description provided for @failureNotFound.
+  ///
+  /// In id, this message translates to:
+  /// **'Data tidak ditemukan.'**
+  String get failureNotFound;
+
+  /// No description provided for @failureConflict.
+  ///
+  /// In id, this message translates to:
+  /// **'Data bertabrakan dengan data yang sudah ada.'**
+  String get failureConflict;
+
+  /// No description provided for @failureRateLimited.
+  ///
+  /// In id, this message translates to:
+  /// **'Terlalu banyak percobaan. Coba lagi dalam {seconds} detik.'**
+  String failureRateLimited(int seconds);
+
+  /// No description provided for @failureRateLimitedUnknownWait.
+  ///
+  /// In id, this message translates to:
+  /// **'Terlalu banyak percobaan. Coba lagi beberapa saat lagi.'**
+  String get failureRateLimitedUnknownWait;
+
+  /// No description provided for @failureNetwork.
+  ///
+  /// In id, this message translates to:
+  /// **'Tidak dapat terhubung ke server. Periksa koneksi internet Anda.'**
+  String get failureNetwork;
+
+  /// No description provided for @failureServer.
+  ///
+  /// In id, this message translates to:
+  /// **'Terjadi gangguan di server. Coba lagi nanti.'**
+  String get failureServer;
+
+  /// No description provided for @failureUnknown.
+  ///
+  /// In id, this message translates to:
+  /// **'Terjadi kesalahan yang tidak terduga. Coba lagi.'**
+  String get failureUnknown;
 }
 
 class _AppLocalizationsDelegate
