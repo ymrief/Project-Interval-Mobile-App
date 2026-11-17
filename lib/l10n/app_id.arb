@@ -1,0 +1,8 @@
+{
+  "@@locale": "id",
+  "appName": "Interval",
+  "envFlavorLabel": "Flavor: {flavor}",
+  "@envFlavorLabel": { "placeholders": { "flavor": { "type": "String" } } },
+  "envBaseUrlLabel": "Alamat server: {url}",
+  "@envBaseUrlLabel": { "placeholders": { "url": { "type": "String" } } }
+}
