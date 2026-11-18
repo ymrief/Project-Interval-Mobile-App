@@ -7,4 +7,12 @@ abstract final class AppRoutes {
   static const profile = '/profile';
   static const timezonePicker = '/profile/timezone';
   static const changePassword = '/profile/password';
+
+  static const medications = '/medications';
+  static const medicationNew = '/medications/new';
+  static const medicationDetailPattern = '/medications/:id';
+  static const medicationEditPattern = '/medications/:id/edit';
+
+  static String medicationDetail(String id) => '/medications/$id';
+  static String medicationEdit(String id) => '/medications/$id/edit';
 }

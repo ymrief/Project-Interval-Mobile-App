@@ -54,6 +54,11 @@ tz.TZDateTime nowInZone(String timeZoneName, {DateTime? nowUtc}) =>
       tz.getLocation(timeZoneName),
     );
 
+/// Mengubah instan (mis. `createdAt` yang sudah di-parse) menjadi waktu dinding
+/// di zona profil.
+tz.TZDateTime inZone(DateTime instant, String timeZoneName) =>
+    tz.TZDateTime.from(instant.toUtc(), tz.getLocation(timeZoneName));
+
 // Format mesin memakai locale 'en_US' agar angkanya selalu ASCII.
 final _apiDate = DateFormat('yyyy-MM-dd', 'en_US');
 

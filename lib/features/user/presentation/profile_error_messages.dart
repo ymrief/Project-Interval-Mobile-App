@@ -1,16 +1,7 @@
 import 'package:interval_app/core/network/api_exception.dart';
 import 'package:interval_app/core/network/failure_message.dart';
 import 'package:interval_app/l10n/app_localizations.dart';
-
-class FormErrors {
-  const FormErrors({this.fields = const {}, this.general});
-
-  /// Pesan per field untuk ditampilkan di bawah field yang bersangkutan.
-  final Map<String, String> fields;
-
-  /// Pesan umum bila tidak ada yang bisa dikaitkan ke field.
-  final String? general;
-}
+import 'package:interval_app/core/network/form_errors.dart';
 
 /// Pesan dipetakan dari NAMA field, bukan dari teks Inggris server.
 FormErrors updateProfileErrors(AppLocalizations l10n, ApiFailure failure) {

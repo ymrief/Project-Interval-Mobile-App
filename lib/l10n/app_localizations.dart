@@ -346,6 +346,12 @@ abstract class AppLocalizations {
   /// **'Keluar'**
   String get homeLogout;
 
+  /// No description provided for @homeMedications.
+  ///
+  /// In id, this message translates to:
+  /// **'Obat saya'**
+  String get homeMedications;
+
   /// No description provided for @profileTitle.
   ///
   /// In id, this message translates to:
@@ -531,6 +537,288 @@ abstract class AppLocalizations {
   /// In id, this message translates to:
   /// **'Kata sandi tidak sama.'**
   String get passwordConfirmMismatch;
+
+  /// No description provided for @medicationsTitle.
+  ///
+  /// In id, this message translates to:
+  /// **'Obat'**
+  String get medicationsTitle;
+
+  /// No description provided for @medicationsFilterAll.
+  ///
+  /// In id, this message translates to:
+  /// **'Semua'**
+  String get medicationsFilterAll;
+
+  /// No description provided for @medicationsFilterActive.
+  ///
+  /// In id, this message translates to:
+  /// **'Aktif'**
+  String get medicationsFilterActive;
+
+  /// No description provided for @medicationsFilterPaused.
+  ///
+  /// In id, this message translates to:
+  /// **'Dijeda'**
+  String get medicationsFilterPaused;
+
+  /// No description provided for @medicationsEmptyAll.
+  ///
+  /// In id, this message translates to:
+  /// **'Belum ada obat. Ketuk \"Tambah obat\" untuk memulai.'**
+  String get medicationsEmptyAll;
+
+  /// No description provided for @medicationsEmptyActive.
+  ///
+  /// In id, this message translates to:
+  /// **'Tidak ada obat yang aktif.'**
+  String get medicationsEmptyActive;
+
+  /// No description provided for @medicationsEmptyPaused.
+  ///
+  /// In id, this message translates to:
+  /// **'Tidak ada obat yang dijeda.'**
+  String get medicationsEmptyPaused;
+
+  /// No description provided for @medicationsAdd.
+  ///
+  /// In id, this message translates to:
+  /// **'Tambah obat'**
+  String get medicationsAdd;
+
+  /// No description provided for @medicationsLoadMoreFailed.
+  ///
+  /// In id, this message translates to:
+  /// **'Gagal memuat lebih banyak.'**
+  String get medicationsLoadMoreFailed;
+
+  /// No description provided for @medicationPausedBadge.
+  ///
+  /// In id, this message translates to:
+  /// **'Dijeda'**
+  String get medicationPausedBadge;
+
+  /// No description provided for @medicationActiveBadge.
+  ///
+  /// In id, this message translates to:
+  /// **'Aktif'**
+  String get medicationActiveBadge;
+
+  /// No description provided for @medicationDetailTitle.
+  ///
+  /// In id, this message translates to:
+  /// **'Detail obat'**
+  String get medicationDetailTitle;
+
+  /// No description provided for @medicationCreatedAt.
+  ///
+  /// In id, this message translates to:
+  /// **'Ditambahkan {date}'**
+  String medicationCreatedAt(String date);
+
+  /// No description provided for @medicationEdit.
+  ///
+  /// In id, this message translates to:
+  /// **'Ubah'**
+  String get medicationEdit;
+
+  /// No description provided for @medicationPause.
+  ///
+  /// In id, this message translates to:
+  /// **'Jeda obat'**
+  String get medicationPause;
+
+  /// No description provided for @medicationResume.
+  ///
+  /// In id, this message translates to:
+  /// **'Lanjutkan obat'**
+  String get medicationResume;
+
+  /// No description provided for @medicationPauseNote.
+  ///
+  /// In id, this message translates to:
+  /// **'Menjeda membatalkan pengingat mendatang. Melanjutkan menghidupkannya kembali.'**
+  String get medicationPauseNote;
+
+  /// No description provided for @medicationPaused.
+  ///
+  /// In id, this message translates to:
+  /// **'Obat dijeda.'**
+  String get medicationPaused;
+
+  /// No description provided for @medicationResumed.
+  ///
+  /// In id, this message translates to:
+  /// **'Obat dilanjutkan.'**
+  String get medicationResumed;
+
+  /// No description provided for @medicationDelete.
+  ///
+  /// In id, this message translates to:
+  /// **'Hapus obat'**
+  String get medicationDelete;
+
+  /// No description provided for @medicationDeleteTitle.
+  ///
+  /// In id, this message translates to:
+  /// **'Hapus obat ini?'**
+  String get medicationDeleteTitle;
+
+  /// No description provided for @medicationDeleteBody.
+  ///
+  /// In id, this message translates to:
+  /// **'Obat dan semua jadwalnya akan dihapus, dan pengingat mendatang dibatalkan. Riwayat konsumsi tetap tersimpan.'**
+  String get medicationDeleteBody;
+
+  /// No description provided for @medicationDeleteConfirm.
+  ///
+  /// In id, this message translates to:
+  /// **'Hapus'**
+  String get medicationDeleteConfirm;
+
+  /// No description provided for @medicationDeleted.
+  ///
+  /// In id, this message translates to:
+  /// **'Obat dihapus.'**
+  String get medicationDeleted;
+
+  /// No description provided for @medicationDosageLabel.
+  ///
+  /// In id, this message translates to:
+  /// **'Dosis'**
+  String get medicationDosageLabel;
+
+  /// No description provided for @medicationFormLabel.
+  ///
+  /// In id, this message translates to:
+  /// **'Bentuk obat'**
+  String get medicationFormLabel;
+
+  /// No description provided for @medicationInstructionsLabel.
+  ///
+  /// In id, this message translates to:
+  /// **'Petunjuk penggunaan'**
+  String get medicationInstructionsLabel;
+
+  /// No description provided for @medicationNotesLabel.
+  ///
+  /// In id, this message translates to:
+  /// **'Catatan'**
+  String get medicationNotesLabel;
+
+  /// No description provided for @medicationFormCreateTitle.
+  ///
+  /// In id, this message translates to:
+  /// **'Tambah obat'**
+  String get medicationFormCreateTitle;
+
+  /// No description provided for @medicationFormEditTitle.
+  ///
+  /// In id, this message translates to:
+  /// **'Ubah obat'**
+  String get medicationFormEditTitle;
+
+  /// No description provided for @medicationNameLabel.
+  ///
+  /// In id, this message translates to:
+  /// **'Nama obat'**
+  String get medicationNameLabel;
+
+  /// No description provided for @medicationDosageFieldLabel.
+  ///
+  /// In id, this message translates to:
+  /// **'Dosis (mis. 500 mg)'**
+  String get medicationDosageFieldLabel;
+
+  /// No description provided for @medicationImageUrlLabel.
+  ///
+  /// In id, this message translates to:
+  /// **'URL gambar (opsional)'**
+  String get medicationImageUrlLabel;
+
+  /// No description provided for @medicationFormCreate.
+  ///
+  /// In id, this message translates to:
+  /// **'Tambah'**
+  String get medicationFormCreate;
+
+  /// No description provided for @medicationFormSave.
+  ///
+  /// In id, this message translates to:
+  /// **'Simpan perubahan'**
+  String get medicationFormSave;
+
+  /// No description provided for @medicationCreated.
+  ///
+  /// In id, this message translates to:
+  /// **'Obat ditambahkan.'**
+  String get medicationCreated;
+
+  /// No description provided for @medicationUpdated.
+  ///
+  /// In id, this message translates to:
+  /// **'Obat diperbarui.'**
+  String get medicationUpdated;
+
+  /// No description provided for @medicationNameInvalid.
+  ///
+  /// In id, this message translates to:
+  /// **'Nama obat wajib diisi, maksimal 150 karakter.'**
+  String get medicationNameInvalid;
+
+  /// No description provided for @medicationDosageTooLong.
+  ///
+  /// In id, this message translates to:
+  /// **'Dosis maksimal 100 karakter.'**
+  String get medicationDosageTooLong;
+
+  /// No description provided for @medicationTextTooLong.
+  ///
+  /// In id, this message translates to:
+  /// **'Maksimal 5000 karakter.'**
+  String get medicationTextTooLong;
+
+  /// No description provided for @medicationImageUrlInvalid.
+  ///
+  /// In id, this message translates to:
+  /// **'URL gambar harus diawali http:// atau https:// dan maksimal 500 karakter.'**
+  String get medicationImageUrlInvalid;
+
+  /// No description provided for @medicationFormInvalid.
+  ///
+  /// In id, this message translates to:
+  /// **'Bentuk obat tidak dikenal.'**
+  String get medicationFormInvalid;
+
+  /// No description provided for @dosageFormTablet.
+  ///
+  /// In id, this message translates to:
+  /// **'Tablet'**
+  String get dosageFormTablet;
+
+  /// No description provided for @dosageFormCapsule.
+  ///
+  /// In id, this message translates to:
+  /// **'Kapsul'**
+  String get dosageFormCapsule;
+
+  /// No description provided for @dosageFormSyrup.
+  ///
+  /// In id, this message translates to:
+  /// **'Sirup'**
+  String get dosageFormSyrup;
+
+  /// No description provided for @dosageFormDrops.
+  ///
+  /// In id, this message translates to:
+  /// **'Tetes'**
+  String get dosageFormDrops;
+
+  /// No description provided for @dosageFormOther.
+  ///
+  /// In id, this message translates to:
+  /// **'Lainnya'**
+  String get dosageFormOther;
 }
 
 class _AppLocalizationsDelegate

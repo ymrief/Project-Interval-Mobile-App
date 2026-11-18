@@ -156,6 +156,9 @@ class AppLocalizationsId extends AppLocalizations {
   String get homeLogout => 'Keluar';
 
   @override
+  String get homeMedications => 'Obat saya';
+
+  @override
   String get profileTitle => 'Profil';
 
   @override
@@ -259,4 +262,152 @@ class AppLocalizationsId extends AppLocalizations {
 
   @override
   String get passwordConfirmMismatch => 'Kata sandi tidak sama.';
+
+  @override
+  String get medicationsTitle => 'Obat';
+
+  @override
+  String get medicationsFilterAll => 'Semua';
+
+  @override
+  String get medicationsFilterActive => 'Aktif';
+
+  @override
+  String get medicationsFilterPaused => 'Dijeda';
+
+  @override
+  String get medicationsEmptyAll =>
+      'Belum ada obat. Ketuk \"Tambah obat\" untuk memulai.';
+
+  @override
+  String get medicationsEmptyActive => 'Tidak ada obat yang aktif.';
+
+  @override
+  String get medicationsEmptyPaused => 'Tidak ada obat yang dijeda.';
+
+  @override
+  String get medicationsAdd => 'Tambah obat';
+
+  @override
+  String get medicationsLoadMoreFailed => 'Gagal memuat lebih banyak.';
+
+  @override
+  String get medicationPausedBadge => 'Dijeda';
+
+  @override
+  String get medicationActiveBadge => 'Aktif';
+
+  @override
+  String get medicationDetailTitle => 'Detail obat';
+
+  @override
+  String medicationCreatedAt(String date) {
+    return 'Ditambahkan $date';
+  }
+
+  @override
+  String get medicationEdit => 'Ubah';
+
+  @override
+  String get medicationPause => 'Jeda obat';
+
+  @override
+  String get medicationResume => 'Lanjutkan obat';
+
+  @override
+  String get medicationPauseNote =>
+      'Menjeda membatalkan pengingat mendatang. Melanjutkan menghidupkannya kembali.';
+
+  @override
+  String get medicationPaused => 'Obat dijeda.';
+
+  @override
+  String get medicationResumed => 'Obat dilanjutkan.';
+
+  @override
+  String get medicationDelete => 'Hapus obat';
+
+  @override
+  String get medicationDeleteTitle => 'Hapus obat ini?';
+
+  @override
+  String get medicationDeleteBody =>
+      'Obat dan semua jadwalnya akan dihapus, dan pengingat mendatang dibatalkan. Riwayat konsumsi tetap tersimpan.';
+
+  @override
+  String get medicationDeleteConfirm => 'Hapus';
+
+  @override
+  String get medicationDeleted => 'Obat dihapus.';
+
+  @override
+  String get medicationDosageLabel => 'Dosis';
+
+  @override
+  String get medicationFormLabel => 'Bentuk obat';
+
+  @override
+  String get medicationInstructionsLabel => 'Petunjuk penggunaan';
+
+  @override
+  String get medicationNotesLabel => 'Catatan';
+
+  @override
+  String get medicationFormCreateTitle => 'Tambah obat';
+
+  @override
+  String get medicationFormEditTitle => 'Ubah obat';
+
+  @override
+  String get medicationNameLabel => 'Nama obat';
+
+  @override
+  String get medicationDosageFieldLabel => 'Dosis (mis. 500 mg)';
+
+  @override
+  String get medicationImageUrlLabel => 'URL gambar (opsional)';
+
+  @override
+  String get medicationFormCreate => 'Tambah';
+
+  @override
+  String get medicationFormSave => 'Simpan perubahan';
+
+  @override
+  String get medicationCreated => 'Obat ditambahkan.';
+
+  @override
+  String get medicationUpdated => 'Obat diperbarui.';
+
+  @override
+  String get medicationNameInvalid =>
+      'Nama obat wajib diisi, maksimal 150 karakter.';
+
+  @override
+  String get medicationDosageTooLong => 'Dosis maksimal 100 karakter.';
+
+  @override
+  String get medicationTextTooLong => 'Maksimal 5000 karakter.';
+
+  @override
+  String get medicationImageUrlInvalid =>
+      'URL gambar harus diawali http:// atau https:// dan maksimal 500 karakter.';
+
+  @override
+  String get medicationFormInvalid => 'Bentuk obat tidak dikenal.';
+
+  @override
+  String get dosageFormTablet => 'Tablet';
+
+  @override
+  String get dosageFormCapsule => 'Kapsul';
+
+  @override
+  String get dosageFormSyrup => 'Sirup';
+
+  @override
+  String get dosageFormDrops => 'Tetes';
+
+  @override
+  String get dosageFormOther => 'Lainnya';
 }

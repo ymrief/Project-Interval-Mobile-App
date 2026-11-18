@@ -44,6 +44,16 @@ class HomeScreen extends ConsumerWidget {
             ),
             const SizedBox(height: 8),
             Text(l10n.homeTimezone(user.timezone)),
+            const SizedBox(height: 24),
+            Card(
+              child: ListTile(
+                key: const Key('home_medications'),
+                leading: const Icon(Icons.medication_outlined),
+                title: Text(l10n.homeMedications),
+                trailing: const Icon(Icons.chevron_right),
+                onTap: () => context.push(AppRoutes.medications),
+              ),
+            ),
           ],
           if (env.isDev) ...[
             const SizedBox(height: 32),

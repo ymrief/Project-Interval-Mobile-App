@@ -8,6 +8,9 @@ import 'package:interval_app/features/auth/presentation/register_screen.dart';
 import 'package:interval_app/features/auth/presentation/session_controller.dart';
 import 'package:interval_app/features/auth/presentation/splash_screen.dart';
 import 'package:interval_app/features/dashboard/presentation/home_screen.dart';
+import 'package:interval_app/features/medication/presentation/medication_detail_screen.dart';
+import 'package:interval_app/features/medication/presentation/medication_form_screen.dart';
+import 'package:interval_app/features/medication/presentation/medication_list_screen.dart';
 import 'package:interval_app/features/user/presentation/change_password_screen.dart';
 import 'package:interval_app/features/user/presentation/profile_screen.dart';
 import 'package:interval_app/features/user/presentation/timezone_picker_screen.dart';
@@ -53,6 +56,25 @@ final routerProvider = Provider<GoRouter>((ref) {
       GoRoute(
         path: AppRoutes.changePassword,
         builder: (_, _) => const ChangePasswordScreen(),
+      ),
+      GoRoute(
+        path: AppRoutes.medications,
+        builder: (_, _) => const MedicationListScreen(),
+      ),
+      // `/medications/new` HARUS dideklarasikan sebelum `/medications/:id`,
+      // kalau tidak "new" dibaca sebagai id.
+      GoRoute(
+        path: AppRoutes.medicationNew,
+        builder: (_, _) => const MedicationFormScreen(),
+      ),
+      GoRoute(
+        path: AppRoutes.medicationDetailPattern,
+        builder: (_, state) =>
+            MedicationDetailScreen(id: state.pathParameters['id']!),
+      ),
+      GoRoute(
+        path: AppRoutes.medicationEditPattern,
+        builder: (_, state) => MedicationEditScreen(id: state.pathParameters['id']!),
       ),
     ],
   );

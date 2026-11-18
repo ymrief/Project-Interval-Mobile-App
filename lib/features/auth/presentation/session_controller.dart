@@ -80,8 +80,6 @@ class SessionController extends Notifier<SessionState> {
 
   Future<void> signOut() async {
     await _repo.logout();
-    // Tahap 5 dan seterusnya: invalidate provider data milik pengguna di sini
-    // agar data akun lama tidak terlihat oleh akun berikutnya.
     if (ref.mounted) state = const SessionUnauthenticated();
   }
 
