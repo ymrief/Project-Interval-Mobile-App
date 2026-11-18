@@ -15,7 +15,8 @@ import 'package:interval_app/features/user/data/user_repository.dart';
 import 'package:interval_app/l10n/app_localizations_id.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:mocktail/mocktail.dart';
-
+import 'package:interval_app/features/dashboard/data/dashboard_repository.dart';
+import '../../../helpers/fake_repositories.dart';
 import '../../../helpers/in_memory_token_storage.dart';
 
 class _MockAuthRepository extends Mock implements AuthRepository {}
@@ -65,6 +66,7 @@ Future<void> _pumpApp(
         ),
         authRepositoryProvider.overrideWithValue(authRepo),
         userRepositoryProvider.overrideWithValue(userRepo),
+        dashboardRepositoryProvider.overrideWithValue(EmptyDashboardRepository()),
         // 12 Nov 2026 13:00 UTC = 20:00 di Jakarta, 21:00 di Makassar.
         clockProvider.overrideWithValue(() => DateTime.utc(2026, 11, 12, 13)),
         deviceTimezoneReaderProvider.overrideWithValue(() async => deviceTimezone),

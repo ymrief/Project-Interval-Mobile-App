@@ -79,3 +79,11 @@ String formatDateShortId(DateTime date) =>
 
 /// Contoh: `20:00`. Memakai titik dua agar tidak ambigu dengan angka desimal.
 String formatTimeId(DateTime date) => DateFormat('HH:mm', 'id').format(date);
+
+/// Nama hari: 1 = Senin ... 7 = Minggu (sama dengan `dayOfWeek` di API).
+/// 2 Nov 2026 adalah hari Senin, dipakai sebagai acuan.
+String weekdayShortId(int dayOfWeek) =>
+    DateFormat('EEE', 'id').format(DateTime.utc(2026, 11, 1 + dayOfWeek));
+
+String weekdayLongId(int dayOfWeek) =>
+    DateFormat('EEEE', 'id').format(DateTime.utc(2026, 11, 1 + dayOfWeek));

@@ -14,6 +14,7 @@ import 'package:interval_app/features/medication/presentation/medication_list_sc
 import 'package:interval_app/features/user/presentation/change_password_screen.dart';
 import 'package:interval_app/features/user/presentation/profile_screen.dart';
 import 'package:interval_app/features/user/presentation/timezone_picker_screen.dart';
+import 'package:interval_app/features/schedule/presentation/schedule_form_screen.dart';
 
 /// Aturan arah berdasarkan sesi. Fungsi murni agar mudah diuji.
 /// Mengembalikan null bila posisi sekarang sudah benar.
@@ -75,6 +76,18 @@ final routerProvider = Provider<GoRouter>((ref) {
       GoRoute(
         path: AppRoutes.medicationEditPattern,
         builder: (_, state) => MedicationEditScreen(id: state.pathParameters['id']!),
+      ),
+      GoRoute(
+        path: AppRoutes.scheduleNewPattern,
+        builder: (_, state) =>
+            ScheduleCreateScreen(medicationId: state.pathParameters['id']!),
+      ),
+      GoRoute(
+        path: AppRoutes.scheduleEditPattern,
+        builder: (_, state) => ScheduleEditScreen(
+          medicationId: state.pathParameters['id']!,
+          scheduleId: state.pathParameters['scheduleId']!,
+        ),
       ),
     ],
   );

@@ -12,6 +12,7 @@ import 'package:interval_app/features/medication/presentation/dosage_form_label.
 import 'package:interval_app/features/medication/presentation/medication_providers.dart';
 import 'package:interval_app/l10n/app_localizations.dart';
 import 'package:material_ui/material_ui.dart';
+import 'package:interval_app/features/schedule/presentation/schedule_section.dart';
 
 class MedicationDetailScreen extends ConsumerStatefulWidget {
   const MedicationDetailScreen({super.key, required this.id});
@@ -164,6 +165,8 @@ class _MedicationDetailScreenState extends ConsumerState<MedicationDetailScreen>
           _InfoRow(label: l10n.medicationInstructionsLabel, value: m.instructions!),
         if (m.notes != null)
           _InfoRow(label: l10n.medicationNotesLabel, value: m.notes!),
+        const SizedBox(height: 24),
+        ScheduleSection(medication: m),
         const SizedBox(height: 24),
         FilledButton.tonal(
           key: const Key('medication_toggle_active'),

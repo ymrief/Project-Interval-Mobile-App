@@ -819,6 +819,408 @@ abstract class AppLocalizations {
   /// In id, this message translates to:
   /// **'Lainnya'**
   String get dosageFormOther;
+
+  /// No description provided for @doseUnitTablet.
+  ///
+  /// In id, this message translates to:
+  /// **'tablet'**
+  String get doseUnitTablet;
+
+  /// No description provided for @doseUnitCapsule.
+  ///
+  /// In id, this message translates to:
+  /// **'kapsul'**
+  String get doseUnitCapsule;
+
+  /// No description provided for @doseUnitMl.
+  ///
+  /// In id, this message translates to:
+  /// **'mL'**
+  String get doseUnitMl;
+
+  /// No description provided for @doseUnitDrop.
+  ///
+  /// In id, this message translates to:
+  /// **'tetes'**
+  String get doseUnitDrop;
+
+  /// No description provided for @doseUnitOther.
+  ///
+  /// In id, this message translates to:
+  /// **'satuan'**
+  String get doseUnitOther;
+
+  /// No description provided for @logStatusPending.
+  ///
+  /// In id, this message translates to:
+  /// **'Belum diminum'**
+  String get logStatusPending;
+
+  /// No description provided for @logStatusTaken.
+  ///
+  /// In id, this message translates to:
+  /// **'Diminum'**
+  String get logStatusTaken;
+
+  /// No description provided for @logStatusSkipped.
+  ///
+  /// In id, this message translates to:
+  /// **'Dilewati'**
+  String get logStatusSkipped;
+
+  /// No description provided for @logStatusMissed.
+  ///
+  /// In id, this message translates to:
+  /// **'Terlewat'**
+  String get logStatusMissed;
+
+  /// No description provided for @logStatusCancelled.
+  ///
+  /// In id, this message translates to:
+  /// **'Dibatalkan'**
+  String get logStatusCancelled;
+
+  /// No description provided for @todayDosesTitle.
+  ///
+  /// In id, this message translates to:
+  /// **'Dosis hari ini'**
+  String get todayDosesTitle;
+
+  /// No description provided for @todayDosesEmpty.
+  ///
+  /// In id, this message translates to:
+  /// **'Belum ada dosis untuk hari ini.'**
+  String get todayDosesEmpty;
+
+  /// No description provided for @todayDosesFailed.
+  ///
+  /// In id, this message translates to:
+  /// **'Gagal memuat dosis hari ini.'**
+  String get todayDosesFailed;
+
+  /// No description provided for @schedulesTitle.
+  ///
+  /// In id, this message translates to:
+  /// **'Jadwal'**
+  String get schedulesTitle;
+
+  /// No description provided for @schedulesEmpty.
+  ///
+  /// In id, this message translates to:
+  /// **'Belum ada jadwal untuk obat ini.'**
+  String get schedulesEmpty;
+
+  /// No description provided for @scheduleAdd.
+  ///
+  /// In id, this message translates to:
+  /// **'Tambah jadwal'**
+  String get scheduleAdd;
+
+  /// No description provided for @scheduleMedicationPausedNote.
+  ///
+  /// In id, this message translates to:
+  /// **'Obat sedang dijeda. Lanjutkan obat untuk menambah jadwal baru.'**
+  String get scheduleMedicationPausedNote;
+
+  /// No description provided for @schedulePausedBadge.
+  ///
+  /// In id, this message translates to:
+  /// **'Dijeda'**
+  String get schedulePausedBadge;
+
+  /// No description provided for @scheduleFrequencyDailyText.
+  ///
+  /// In id, this message translates to:
+  /// **'Setiap hari'**
+  String get scheduleFrequencyDailyText;
+
+  /// No description provided for @scheduleFrequencyWeeklyText.
+  ///
+  /// In id, this message translates to:
+  /// **'Mingguan'**
+  String get scheduleFrequencyWeeklyText;
+
+  /// No description provided for @scheduleFrequencyIntervalText.
+  ///
+  /// In id, this message translates to:
+  /// **'Setiap {days} hari'**
+  String scheduleFrequencyIntervalText(int days);
+
+  /// No description provided for @scheduleStartsOn.
+  ///
+  /// In id, this message translates to:
+  /// **'Mulai {date}'**
+  String scheduleStartsOn(String date);
+
+  /// No description provided for @scheduleEndsOn.
+  ///
+  /// In id, this message translates to:
+  /// **'sampai {date}'**
+  String scheduleEndsOn(String date);
+
+  /// No description provided for @scheduleFormCreateTitle.
+  ///
+  /// In id, this message translates to:
+  /// **'Tambah jadwal'**
+  String get scheduleFormCreateTitle;
+
+  /// No description provided for @scheduleFormEditTitle.
+  ///
+  /// In id, this message translates to:
+  /// **'Ubah jadwal'**
+  String get scheduleFormEditTitle;
+
+  /// No description provided for @scheduleFrequencyLabel.
+  ///
+  /// In id, this message translates to:
+  /// **'Frekuensi'**
+  String get scheduleFrequencyLabel;
+
+  /// No description provided for @scheduleFrequencyDaily.
+  ///
+  /// In id, this message translates to:
+  /// **'Harian'**
+  String get scheduleFrequencyDaily;
+
+  /// No description provided for @scheduleFrequencyWeekly.
+  ///
+  /// In id, this message translates to:
+  /// **'Mingguan'**
+  String get scheduleFrequencyWeekly;
+
+  /// No description provided for @scheduleFrequencyInterval.
+  ///
+  /// In id, this message translates to:
+  /// **'Tiap beberapa hari'**
+  String get scheduleFrequencyInterval;
+
+  /// No description provided for @scheduleIntervalLabel.
+  ///
+  /// In id, this message translates to:
+  /// **'Setiap berapa hari'**
+  String get scheduleIntervalLabel;
+
+  /// No description provided for @scheduleDoseLabel.
+  ///
+  /// In id, this message translates to:
+  /// **'Jumlah dosis'**
+  String get scheduleDoseLabel;
+
+  /// No description provided for @scheduleDoseUnitLabel.
+  ///
+  /// In id, this message translates to:
+  /// **'Satuan'**
+  String get scheduleDoseUnitLabel;
+
+  /// No description provided for @scheduleStartDate.
+  ///
+  /// In id, this message translates to:
+  /// **'Tanggal mulai'**
+  String get scheduleStartDate;
+
+  /// No description provided for @scheduleStartDateLocked.
+  ///
+  /// In id, this message translates to:
+  /// **'Tanggal mulai tidak dapat diubah.'**
+  String get scheduleStartDateLocked;
+
+  /// No description provided for @scheduleEndDate.
+  ///
+  /// In id, this message translates to:
+  /// **'Tanggal selesai (opsional)'**
+  String get scheduleEndDate;
+
+  /// No description provided for @scheduleNoEndDate.
+  ///
+  /// In id, this message translates to:
+  /// **'Tanpa tanggal selesai'**
+  String get scheduleNoEndDate;
+
+  /// No description provided for @scheduleClearEndDate.
+  ///
+  /// In id, this message translates to:
+  /// **'Hapus tanggal selesai'**
+  String get scheduleClearEndDate;
+
+  /// No description provided for @scheduleTimesLabel.
+  ///
+  /// In id, this message translates to:
+  /// **'Jam minum'**
+  String get scheduleTimesLabel;
+
+  /// No description provided for @scheduleAddTime.
+  ///
+  /// In id, this message translates to:
+  /// **'Tambah jam'**
+  String get scheduleAddTime;
+
+  /// No description provided for @scheduleRemoveTime.
+  ///
+  /// In id, this message translates to:
+  /// **'Hapus jam'**
+  String get scheduleRemoveTime;
+
+  /// No description provided for @scheduleSave.
+  ///
+  /// In id, this message translates to:
+  /// **'Simpan perubahan'**
+  String get scheduleSave;
+
+  /// No description provided for @scheduleCreateButton.
+  ///
+  /// In id, this message translates to:
+  /// **'Simpan jadwal'**
+  String get scheduleCreateButton;
+
+  /// No description provided for @scheduleCreated.
+  ///
+  /// In id, this message translates to:
+  /// **'Jadwal ditambahkan.'**
+  String get scheduleCreated;
+
+  /// No description provided for @scheduleUpdated.
+  ///
+  /// In id, this message translates to:
+  /// **'Jadwal diperbarui.'**
+  String get scheduleUpdated;
+
+  /// No description provided for @schedulePause.
+  ///
+  /// In id, this message translates to:
+  /// **'Jeda jadwal'**
+  String get schedulePause;
+
+  /// No description provided for @scheduleResume.
+  ///
+  /// In id, this message translates to:
+  /// **'Lanjutkan jadwal'**
+  String get scheduleResume;
+
+  /// No description provided for @schedulePaused.
+  ///
+  /// In id, this message translates to:
+  /// **'Jadwal dijeda.'**
+  String get schedulePaused;
+
+  /// No description provided for @scheduleResumed.
+  ///
+  /// In id, this message translates to:
+  /// **'Jadwal dilanjutkan.'**
+  String get scheduleResumed;
+
+  /// No description provided for @scheduleDelete.
+  ///
+  /// In id, this message translates to:
+  /// **'Hapus jadwal'**
+  String get scheduleDelete;
+
+  /// No description provided for @scheduleDeleteTitle.
+  ///
+  /// In id, this message translates to:
+  /// **'Hapus jadwal ini?'**
+  String get scheduleDeleteTitle;
+
+  /// No description provided for @scheduleDeleteBody.
+  ///
+  /// In id, this message translates to:
+  /// **'Pengingat mendatang dari jadwal ini akan dibatalkan. Riwayat konsumsi tetap tersimpan.'**
+  String get scheduleDeleteBody;
+
+  /// No description provided for @scheduleDeleteConfirm.
+  ///
+  /// In id, this message translates to:
+  /// **'Hapus'**
+  String get scheduleDeleteConfirm;
+
+  /// No description provided for @scheduleDeleted.
+  ///
+  /// In id, this message translates to:
+  /// **'Jadwal dihapus.'**
+  String get scheduleDeleted;
+
+  /// No description provided for @scheduleDoseInvalid.
+  ///
+  /// In id, this message translates to:
+  /// **'Jumlah dosis harus lebih dari 0, maksimal 2 angka desimal, dan tidak lebih dari 999999,99.'**
+  String get scheduleDoseInvalid;
+
+  /// No description provided for @scheduleIntervalInvalid.
+  ///
+  /// In id, this message translates to:
+  /// **'Isi dengan angka bulat, minimal 1 hari.'**
+  String get scheduleIntervalInvalid;
+
+  /// No description provided for @scheduleEndBeforeStart.
+  ///
+  /// In id, this message translates to:
+  /// **'Tanggal selesai tidak boleh sebelum tanggal mulai.'**
+  String get scheduleEndBeforeStart;
+
+  /// No description provided for @scheduleStartDateInvalid.
+  ///
+  /// In id, this message translates to:
+  /// **'Tanggal mulai tidak valid.'**
+  String get scheduleStartDateInvalid;
+
+  /// No description provided for @scheduleDoseUnitInvalid.
+  ///
+  /// In id, this message translates to:
+  /// **'Satuan dosis tidak dikenal.'**
+  String get scheduleDoseUnitInvalid;
+
+  /// No description provided for @scheduleFrequencyInvalid.
+  ///
+  /// In id, this message translates to:
+  /// **'Frekuensi tidak valid.'**
+  String get scheduleFrequencyInvalid;
+
+  /// No description provided for @scheduleMedicationPaused.
+  ///
+  /// In id, this message translates to:
+  /// **'Obat sedang dijeda. Lanjutkan obat sebelum menambah jadwal.'**
+  String get scheduleMedicationPaused;
+
+  /// No description provided for @scheduleTimesEmpty.
+  ///
+  /// In id, this message translates to:
+  /// **'Tambahkan minimal satu jam.'**
+  String get scheduleTimesEmpty;
+
+  /// No description provided for @scheduleTimesTooMany.
+  ///
+  /// In id, this message translates to:
+  /// **'Maksimal 50 jam per jadwal.'**
+  String get scheduleTimesTooMany;
+
+  /// No description provided for @scheduleTimesInvalid.
+  ///
+  /// In id, this message translates to:
+  /// **'Daftar jam tidak valid: minimal satu jam, maksimal 50, dan tidak boleh ada yang sama.'**
+  String get scheduleTimesInvalid;
+
+  /// No description provided for @scheduleTimeDuplicate.
+  ///
+  /// In id, this message translates to:
+  /// **'Sama dengan entri jam lain.'**
+  String get scheduleTimeDuplicate;
+
+  /// No description provided for @scheduleDayRequired.
+  ///
+  /// In id, this message translates to:
+  /// **'Pilih minimal satu hari.'**
+  String get scheduleDayRequired;
+
+  /// No description provided for @scheduleTimeInvalid.
+  ///
+  /// In id, this message translates to:
+  /// **'Jam tidak valid.'**
+  String get scheduleTimeInvalid;
+
+  /// No description provided for @scheduleDayInvalid.
+  ///
+  /// In id, this message translates to:
+  /// **'Hari tidak valid.'**
+  String get scheduleDayInvalid;
 }
 
 class _AppLocalizationsDelegate

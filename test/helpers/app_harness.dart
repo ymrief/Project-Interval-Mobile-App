@@ -9,9 +9,12 @@ import 'package:interval_app/core/time/clock.dart';
 import 'package:interval_app/core/time/device_timezone.dart';
 import 'package:interval_app/features/auth/data/auth_repository.dart';
 import 'package:interval_app/features/auth/domain/user_profile.dart';
+import 'package:interval_app/features/dashboard/data/dashboard_repository.dart';
+import 'package:interval_app/features/schedule/data/schedule_repository.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:mocktail/mocktail.dart';
 
+import 'fake_repositories.dart';
 import 'in_memory_token_storage.dart';
 
 class MockAuthRepository extends Mock implements AuthRepository {}
@@ -24,9 +27,11 @@ const testUser = UserProfile(
 );
 
 /// Memuat aplikasi penuh pada keadaan sudah masuk sebagai [testUser].
-/// [overrides] menambahkan repository tiruan fitur yang diuji.
+/// [overrides] menimpa bawaan, mis. repository tiruan fitur yang diuji.
 Future<void> pumpAuthenticatedApp(
     WidgetTester tester, {
+      DashboardRepository? dashboardRepository,
+      ScheduleRepository? scheduleRepository,
       List<Override> overrides = const [],
     }) async {
   // Layar tinggi supaya semua tombol terlihat tanpa menggulir.
@@ -52,6 +57,13 @@ Future<void> pumpAuthenticatedApp(
           ),
         ),
         authRepositoryProvider.overrideWithValue(authRepo),
+        // Bawaan netral, tapi bisa diganti lewat parameter di atas.
+        dashboardRepositoryProvider.overrideWithValue(
+          dashboardRepository ?? EmptyDashboardRepository(),
+        ),
+        scheduleRepositoryProvider.overrideWithValue(
+          scheduleRepository ?? EmptyScheduleRepository(),
+        ),
         // 12 Nov 2026 13:00 UTC = 20:00 di Jakarta.
         clockProvider.overrideWithValue(() => DateTime.utc(2026, 11, 12, 13)),
         deviceTimezoneReaderProvider.overrideWithValue(() async => 'Asia/Jakarta'),

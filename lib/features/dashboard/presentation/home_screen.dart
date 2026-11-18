@@ -10,6 +10,8 @@ import 'package:interval_app/features/auth/presentation/session_controller.dart'
 import 'package:interval_app/features/user/presentation/timezone_mismatch_banner.dart';
 import 'package:interval_app/l10n/app_localizations.dart';
 import 'package:material_ui/material_ui.dart';
+import 'package:interval_app/features/dashboard/presentation/dashboard_providers.dart';
+import 'package:interval_app/features/dashboard/presentation/today_doses_section.dart';
 
 class HomeScreen extends ConsumerWidget {
   const HomeScreen({super.key});
@@ -33,17 +35,30 @@ class HomeScreen extends ConsumerWidget {
           ),
         ],
       ),
-      body: ListView(
-        padding: const EdgeInsets.all(24),
-        children: [
-          const TimezoneMismatchBanner(),
-          if (user != null) ...[
-            Text(
-              l10n.homeGreeting(user.fullName),
-              style: Theme.of(context).textTheme.headlineSmall,
-            ),
-            const SizedBox(height: 8),
-            Text(l10n.homeTimezone(user.timezone)),
+      body: RefreshIndicator(
+        onRefresh: () async {
+          ref.invalidate(todayDosesProvider);
+          try {
+            final _ = await ref.refresh(todayDosesProvider.future);
+          } on Object {
+            // Kegagalannya ditampilkan oleh bagian dosis hari ini sendiri.
+          }
+        },
+        child: ListView(
+          physics: const AlwaysScrollableScrollPhysics(),
+          padding: const EdgeInsets.all(24),
+          children: [
+            const TimezoneMismatchBanner(),
+            if (user != null) ...[
+              Text(
+                l10n.homeGreeting(user.fullName),
+                style: Theme.of(context).textTheme.headlineSmall,
+              ),
+              const SizedBox(height: 8),
+              Text(l10n.homeTimezone(user.timezone)),
+            ],
+            const SizedBox(height: 24),
+            const TodayDosesSection(),
             const SizedBox(height: 24),
             Card(
               child: ListTile(
@@ -54,12 +69,12 @@ class HomeScreen extends ConsumerWidget {
                 onTap: () => context.push(AppRoutes.medications),
               ),
             ),
+            if (env.isDev) ...[
+              const SizedBox(height: 32),
+              const _DevTools(),
+            ],
           ],
-          if (env.isDev) ...[
-            const SizedBox(height: 32),
-            const _DevTools(),
-          ],
-        ],
+        ),
       ),
     );
   }

@@ -410,4 +410,218 @@ class AppLocalizationsId extends AppLocalizations {
 
   @override
   String get dosageFormOther => 'Lainnya';
+
+  @override
+  String get doseUnitTablet => 'tablet';
+
+  @override
+  String get doseUnitCapsule => 'kapsul';
+
+  @override
+  String get doseUnitMl => 'mL';
+
+  @override
+  String get doseUnitDrop => 'tetes';
+
+  @override
+  String get doseUnitOther => 'satuan';
+
+  @override
+  String get logStatusPending => 'Belum diminum';
+
+  @override
+  String get logStatusTaken => 'Diminum';
+
+  @override
+  String get logStatusSkipped => 'Dilewati';
+
+  @override
+  String get logStatusMissed => 'Terlewat';
+
+  @override
+  String get logStatusCancelled => 'Dibatalkan';
+
+  @override
+  String get todayDosesTitle => 'Dosis hari ini';
+
+  @override
+  String get todayDosesEmpty => 'Belum ada dosis untuk hari ini.';
+
+  @override
+  String get todayDosesFailed => 'Gagal memuat dosis hari ini.';
+
+  @override
+  String get schedulesTitle => 'Jadwal';
+
+  @override
+  String get schedulesEmpty => 'Belum ada jadwal untuk obat ini.';
+
+  @override
+  String get scheduleAdd => 'Tambah jadwal';
+
+  @override
+  String get scheduleMedicationPausedNote =>
+      'Obat sedang dijeda. Lanjutkan obat untuk menambah jadwal baru.';
+
+  @override
+  String get schedulePausedBadge => 'Dijeda';
+
+  @override
+  String get scheduleFrequencyDailyText => 'Setiap hari';
+
+  @override
+  String get scheduleFrequencyWeeklyText => 'Mingguan';
+
+  @override
+  String scheduleFrequencyIntervalText(int days) {
+    return 'Setiap $days hari';
+  }
+
+  @override
+  String scheduleStartsOn(String date) {
+    return 'Mulai $date';
+  }
+
+  @override
+  String scheduleEndsOn(String date) {
+    return 'sampai $date';
+  }
+
+  @override
+  String get scheduleFormCreateTitle => 'Tambah jadwal';
+
+  @override
+  String get scheduleFormEditTitle => 'Ubah jadwal';
+
+  @override
+  String get scheduleFrequencyLabel => 'Frekuensi';
+
+  @override
+  String get scheduleFrequencyDaily => 'Harian';
+
+  @override
+  String get scheduleFrequencyWeekly => 'Mingguan';
+
+  @override
+  String get scheduleFrequencyInterval => 'Tiap beberapa hari';
+
+  @override
+  String get scheduleIntervalLabel => 'Setiap berapa hari';
+
+  @override
+  String get scheduleDoseLabel => 'Jumlah dosis';
+
+  @override
+  String get scheduleDoseUnitLabel => 'Satuan';
+
+  @override
+  String get scheduleStartDate => 'Tanggal mulai';
+
+  @override
+  String get scheduleStartDateLocked => 'Tanggal mulai tidak dapat diubah.';
+
+  @override
+  String get scheduleEndDate => 'Tanggal selesai (opsional)';
+
+  @override
+  String get scheduleNoEndDate => 'Tanpa tanggal selesai';
+
+  @override
+  String get scheduleClearEndDate => 'Hapus tanggal selesai';
+
+  @override
+  String get scheduleTimesLabel => 'Jam minum';
+
+  @override
+  String get scheduleAddTime => 'Tambah jam';
+
+  @override
+  String get scheduleRemoveTime => 'Hapus jam';
+
+  @override
+  String get scheduleSave => 'Simpan perubahan';
+
+  @override
+  String get scheduleCreateButton => 'Simpan jadwal';
+
+  @override
+  String get scheduleCreated => 'Jadwal ditambahkan.';
+
+  @override
+  String get scheduleUpdated => 'Jadwal diperbarui.';
+
+  @override
+  String get schedulePause => 'Jeda jadwal';
+
+  @override
+  String get scheduleResume => 'Lanjutkan jadwal';
+
+  @override
+  String get schedulePaused => 'Jadwal dijeda.';
+
+  @override
+  String get scheduleResumed => 'Jadwal dilanjutkan.';
+
+  @override
+  String get scheduleDelete => 'Hapus jadwal';
+
+  @override
+  String get scheduleDeleteTitle => 'Hapus jadwal ini?';
+
+  @override
+  String get scheduleDeleteBody =>
+      'Pengingat mendatang dari jadwal ini akan dibatalkan. Riwayat konsumsi tetap tersimpan.';
+
+  @override
+  String get scheduleDeleteConfirm => 'Hapus';
+
+  @override
+  String get scheduleDeleted => 'Jadwal dihapus.';
+
+  @override
+  String get scheduleDoseInvalid =>
+      'Jumlah dosis harus lebih dari 0, maksimal 2 angka desimal, dan tidak lebih dari 999999,99.';
+
+  @override
+  String get scheduleIntervalInvalid =>
+      'Isi dengan angka bulat, minimal 1 hari.';
+
+  @override
+  String get scheduleEndBeforeStart =>
+      'Tanggal selesai tidak boleh sebelum tanggal mulai.';
+
+  @override
+  String get scheduleStartDateInvalid => 'Tanggal mulai tidak valid.';
+
+  @override
+  String get scheduleDoseUnitInvalid => 'Satuan dosis tidak dikenal.';
+
+  @override
+  String get scheduleFrequencyInvalid => 'Frekuensi tidak valid.';
+
+  @override
+  String get scheduleMedicationPaused =>
+      'Obat sedang dijeda. Lanjutkan obat sebelum menambah jadwal.';
+
+  @override
+  String get scheduleTimesEmpty => 'Tambahkan minimal satu jam.';
+
+  @override
+  String get scheduleTimesTooMany => 'Maksimal 50 jam per jadwal.';
+
+  @override
+  String get scheduleTimesInvalid =>
+      'Daftar jam tidak valid: minimal satu jam, maksimal 50, dan tidak boleh ada yang sama.';
+
+  @override
+  String get scheduleTimeDuplicate => 'Sama dengan entri jam lain.';
+
+  @override
+  String get scheduleDayRequired => 'Pilih minimal satu hari.';
+
+  @override
+  String get scheduleTimeInvalid => 'Jam tidak valid.';
+
+  @override
+  String get scheduleDayInvalid => 'Hari tidak valid.';
 }

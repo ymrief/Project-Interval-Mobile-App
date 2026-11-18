@@ -15,4 +15,12 @@ abstract final class AppRoutes {
 
   static String medicationDetail(String id) => '/medications/$id';
   static String medicationEdit(String id) => '/medications/$id/edit';
+
+  static const scheduleNewPattern = '/medications/:id/schedules/new';
+  static const scheduleEditPattern = '/medications/:id/schedules/:scheduleId/edit';
+
+  static String scheduleNew(String medicationId) =>
+      '/medications/$medicationId/schedules/new';
+  static String scheduleEdit(String medicationId, String scheduleId) =>
+      '/medications/$medicationId/schedules/$scheduleId/edit';
 }
