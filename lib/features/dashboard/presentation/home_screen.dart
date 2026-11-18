@@ -1,10 +1,13 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:go_router/go_router.dart';
+import 'package:interval_app/app/routes.dart';
 import 'package:interval_app/core/config/env.dart';
 import 'package:interval_app/core/storage/auth_tokens.dart';
 import 'package:interval_app/core/storage/token_storage.dart';
 import 'package:interval_app/features/auth/data/auth_repository.dart';
 import 'package:interval_app/features/auth/domain/session_state.dart';
 import 'package:interval_app/features/auth/presentation/session_controller.dart';
+import 'package:interval_app/features/user/presentation/timezone_mismatch_banner.dart';
 import 'package:interval_app/l10n/app_localizations.dart';
 import 'package:material_ui/material_ui.dart';
 
@@ -23,15 +26,17 @@ class HomeScreen extends ConsumerWidget {
         title: Text(l10n.homeTitle),
         actions: [
           IconButton(
-            tooltip: l10n.homeLogout,
-            icon: const Icon(Icons.logout),
-            onPressed: () => ref.read(sessionProvider.notifier).signOut(),
+            key: const Key('home_profile_button'),
+            tooltip: l10n.profileTitle,
+            icon: const Icon(Icons.person_outline),
+            onPressed: () => context.push(AppRoutes.profile),
           ),
         ],
       ),
       body: ListView(
         padding: const EdgeInsets.all(24),
         children: [
+          const TimezoneMismatchBanner(),
           if (user != null) ...[
             Text(
               l10n.homeGreeting(user.fullName),
@@ -70,7 +75,10 @@ class _DevToolsState extends ConsumerState<_DevTools> {
       AuthTokens(accessToken: 'token-rusak', refreshToken: current.refreshToken),
     );
     if (mounted) {
-      setState(() => _result = 'Access token dirusak. Sekarang jalankan 3 panggilan bersamaan.');
+      setState(
+            () => _result =
+        'Access token dirusak. Sekarang jalankan 3 panggilan bersamaan.',
+      );
     }
   }
 
@@ -89,8 +97,10 @@ class _DevToolsState extends ConsumerState<_DevTools> {
     final ok = results.where((r) => r).length;
     final rotated = store.current?.refreshToken != before;
     if (mounted) {
-      setState(() => _result =
-      '$ok dari 3 berhasil. Refresh token berganti: ${rotated ? 'ya' : 'tidak'}.');
+      setState(
+            () => _result =
+        '$ok dari 3 berhasil. Refresh token berganti: ${rotated ? 'ya' : 'tidak'}.',
+      );
     }
   }
 

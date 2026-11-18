@@ -124,6 +124,12 @@ abstract class AppLocalizations {
   /// **'Coba lagi'**
   String get commonRetry;
 
+  /// No description provided for @commonCancel.
+  ///
+  /// In id, this message translates to:
+  /// **'Batal'**
+  String get commonCancel;
+
   /// No description provided for @failureValidation.
   ///
   /// In id, this message translates to:
@@ -339,6 +345,192 @@ abstract class AppLocalizations {
   /// In id, this message translates to:
   /// **'Keluar'**
   String get homeLogout;
+
+  /// No description provided for @profileTitle.
+  ///
+  /// In id, this message translates to:
+  /// **'Profil'**
+  String get profileTitle;
+
+  /// No description provided for @profileEmailHint.
+  ///
+  /// In id, this message translates to:
+  /// **'Email tidak dapat diubah.'**
+  String get profileEmailHint;
+
+  /// No description provided for @profileTimezoneLabel.
+  ///
+  /// In id, this message translates to:
+  /// **'Zona waktu'**
+  String get profileTimezoneLabel;
+
+  /// No description provided for @profileTimezoneChangeNote.
+  ///
+  /// In id, this message translates to:
+  /// **'Mengganti zona waktu akan menghitung ulang semua jadwal mendatang agar tetap pada jam setempat yang sama.'**
+  String get profileTimezoneChangeNote;
+
+  /// No description provided for @profileTimezoneRejected.
+  ///
+  /// In id, this message translates to:
+  /// **'Zona waktu ini tidak diterima server. Pilih zona lain.'**
+  String get profileTimezoneRejected;
+
+  /// No description provided for @profileCurrentTime.
+  ///
+  /// In id, this message translates to:
+  /// **'Waktu sekarang: {time}'**
+  String profileCurrentTime(String time);
+
+  /// No description provided for @profileSave.
+  ///
+  /// In id, this message translates to:
+  /// **'Simpan perubahan'**
+  String get profileSave;
+
+  /// No description provided for @profileSaved.
+  ///
+  /// In id, this message translates to:
+  /// **'Profil diperbarui.'**
+  String get profileSaved;
+
+  /// No description provided for @profileChangePassword.
+  ///
+  /// In id, this message translates to:
+  /// **'Ganti kata sandi'**
+  String get profileChangePassword;
+
+  /// No description provided for @profileLogout.
+  ///
+  /// In id, this message translates to:
+  /// **'Keluar'**
+  String get profileLogout;
+
+  /// No description provided for @profileLogoutAll.
+  ///
+  /// In id, this message translates to:
+  /// **'Keluar dari semua perangkat'**
+  String get profileLogoutAll;
+
+  /// No description provided for @profileLogoutAllTitle.
+  ///
+  /// In id, this message translates to:
+  /// **'Keluar dari semua perangkat?'**
+  String get profileLogoutAllTitle;
+
+  /// No description provided for @profileLogoutAllBody.
+  ///
+  /// In id, this message translates to:
+  /// **'Semua perangkat, termasuk perangkat ini, akan dikeluarkan dan harus masuk lagi.'**
+  String get profileLogoutAllBody;
+
+  /// No description provided for @profileLogoutAllConfirm.
+  ///
+  /// In id, this message translates to:
+  /// **'Keluar semua'**
+  String get profileLogoutAllConfirm;
+
+  /// No description provided for @timezonePickerTitle.
+  ///
+  /// In id, this message translates to:
+  /// **'Pilih zona waktu'**
+  String get timezonePickerTitle;
+
+  /// No description provided for @timezoneSearchHint.
+  ///
+  /// In id, this message translates to:
+  /// **'Cari zona waktu (mis. Makassar, WIB, +08:00)'**
+  String get timezoneSearchHint;
+
+  /// No description provided for @timezoneNoResults.
+  ///
+  /// In id, this message translates to:
+  /// **'Zona waktu tidak ditemukan.'**
+  String get timezoneNoResults;
+
+  /// No description provided for @timezoneMismatchMessage.
+  ///
+  /// In id, this message translates to:
+  /// **'Zona waktu perangkat Anda ({device}) berbeda dari profil ({profile}). Perbarui profil agar jadwal mengikuti waktu setempat?'**
+  String timezoneMismatchMessage(String device, String profile);
+
+  /// No description provided for @timezoneMismatchUpdate.
+  ///
+  /// In id, this message translates to:
+  /// **'Perbarui'**
+  String get timezoneMismatchUpdate;
+
+  /// No description provided for @timezoneMismatchDismiss.
+  ///
+  /// In id, this message translates to:
+  /// **'Abaikan'**
+  String get timezoneMismatchDismiss;
+
+  /// No description provided for @passwordChangeTitle.
+  ///
+  /// In id, this message translates to:
+  /// **'Ganti kata sandi'**
+  String get passwordChangeTitle;
+
+  /// No description provided for @passwordChangeNote.
+  ///
+  /// In id, this message translates to:
+  /// **'Setelah kata sandi diganti, semua perangkat lain akan dikeluarkan dari akun Anda.'**
+  String get passwordChangeNote;
+
+  /// No description provided for @passwordCurrentLabel.
+  ///
+  /// In id, this message translates to:
+  /// **'Kata sandi saat ini'**
+  String get passwordCurrentLabel;
+
+  /// No description provided for @passwordNewLabel.
+  ///
+  /// In id, this message translates to:
+  /// **'Kata sandi baru'**
+  String get passwordNewLabel;
+
+  /// No description provided for @passwordConfirmLabel.
+  ///
+  /// In id, this message translates to:
+  /// **'Ulangi kata sandi baru'**
+  String get passwordConfirmLabel;
+
+  /// No description provided for @passwordChangeButton.
+  ///
+  /// In id, this message translates to:
+  /// **'Ganti kata sandi'**
+  String get passwordChangeButton;
+
+  /// No description provided for @passwordChanged.
+  ///
+  /// In id, this message translates to:
+  /// **'Kata sandi diubah. Perangkat lain telah dikeluarkan.'**
+  String get passwordChanged;
+
+  /// No description provided for @passwordCurrentIncorrect.
+  ///
+  /// In id, this message translates to:
+  /// **'Kata sandi saat ini salah.'**
+  String get passwordCurrentIncorrect;
+
+  /// No description provided for @passwordNewRejected.
+  ///
+  /// In id, this message translates to:
+  /// **'Kata sandi baru tidak dapat diterima. Gunakan 8 sampai 72 karakter dan berbeda dari yang lama.'**
+  String get passwordNewRejected;
+
+  /// No description provided for @passwordMustDiffer.
+  ///
+  /// In id, this message translates to:
+  /// **'Kata sandi baru harus berbeda dari yang lama.'**
+  String get passwordMustDiffer;
+
+  /// No description provided for @passwordConfirmMismatch.
+  ///
+  /// In id, this message translates to:
+  /// **'Kata sandi tidak sama.'**
+  String get passwordConfirmMismatch;
 }
 
 class _AppLocalizationsDelegate

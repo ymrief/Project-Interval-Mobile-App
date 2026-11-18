@@ -47,6 +47,13 @@ String todayInZone(String timeZoneName, {DateTime? nowUtc}) {
   return formatApiDate(now);
 }
 
+/// Waktu sekarang (waktu dinding) di zona [timeZoneName]. [nowUtc] hanya untuk test.
+tz.TZDateTime nowInZone(String timeZoneName, {DateTime? nowUtc}) =>
+    tz.TZDateTime.from(
+      (nowUtc ?? DateTime.now()).toUtc(),
+      tz.getLocation(timeZoneName),
+    );
+
 // Format mesin memakai locale 'en_US' agar angkanya selalu ASCII.
 final _apiDate = DateFormat('yyyy-MM-dd', 'en_US');
 

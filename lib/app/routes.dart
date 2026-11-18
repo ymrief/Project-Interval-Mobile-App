@@ -4,4 +4,7 @@ abstract final class AppRoutes {
   static const login = '/login';
   static const register = '/register';
   static const home = '/home';
+  static const profile = '/profile';
+  static const timezonePicker = '/profile/timezone';
+  static const changePassword = '/profile/password';
 }

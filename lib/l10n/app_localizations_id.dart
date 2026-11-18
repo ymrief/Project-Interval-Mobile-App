@@ -29,6 +29,9 @@ class AppLocalizationsId extends AppLocalizations {
   String get commonRetry => 'Coba lagi';
 
   @override
+  String get commonCancel => 'Batal';
+
+  @override
   String get failureValidation =>
       'Data yang Anda isi belum valid. Periksa kembali isian Anda.';
 
@@ -151,4 +154,109 @@ class AppLocalizationsId extends AppLocalizations {
 
   @override
   String get homeLogout => 'Keluar';
+
+  @override
+  String get profileTitle => 'Profil';
+
+  @override
+  String get profileEmailHint => 'Email tidak dapat diubah.';
+
+  @override
+  String get profileTimezoneLabel => 'Zona waktu';
+
+  @override
+  String get profileTimezoneChangeNote =>
+      'Mengganti zona waktu akan menghitung ulang semua jadwal mendatang agar tetap pada jam setempat yang sama.';
+
+  @override
+  String get profileTimezoneRejected =>
+      'Zona waktu ini tidak diterima server. Pilih zona lain.';
+
+  @override
+  String profileCurrentTime(String time) {
+    return 'Waktu sekarang: $time';
+  }
+
+  @override
+  String get profileSave => 'Simpan perubahan';
+
+  @override
+  String get profileSaved => 'Profil diperbarui.';
+
+  @override
+  String get profileChangePassword => 'Ganti kata sandi';
+
+  @override
+  String get profileLogout => 'Keluar';
+
+  @override
+  String get profileLogoutAll => 'Keluar dari semua perangkat';
+
+  @override
+  String get profileLogoutAllTitle => 'Keluar dari semua perangkat?';
+
+  @override
+  String get profileLogoutAllBody =>
+      'Semua perangkat, termasuk perangkat ini, akan dikeluarkan dan harus masuk lagi.';
+
+  @override
+  String get profileLogoutAllConfirm => 'Keluar semua';
+
+  @override
+  String get timezonePickerTitle => 'Pilih zona waktu';
+
+  @override
+  String get timezoneSearchHint =>
+      'Cari zona waktu (mis. Makassar, WIB, +08:00)';
+
+  @override
+  String get timezoneNoResults => 'Zona waktu tidak ditemukan.';
+
+  @override
+  String timezoneMismatchMessage(String device, String profile) {
+    return 'Zona waktu perangkat Anda ($device) berbeda dari profil ($profile). Perbarui profil agar jadwal mengikuti waktu setempat?';
+  }
+
+  @override
+  String get timezoneMismatchUpdate => 'Perbarui';
+
+  @override
+  String get timezoneMismatchDismiss => 'Abaikan';
+
+  @override
+  String get passwordChangeTitle => 'Ganti kata sandi';
+
+  @override
+  String get passwordChangeNote =>
+      'Setelah kata sandi diganti, semua perangkat lain akan dikeluarkan dari akun Anda.';
+
+  @override
+  String get passwordCurrentLabel => 'Kata sandi saat ini';
+
+  @override
+  String get passwordNewLabel => 'Kata sandi baru';
+
+  @override
+  String get passwordConfirmLabel => 'Ulangi kata sandi baru';
+
+  @override
+  String get passwordChangeButton => 'Ganti kata sandi';
+
+  @override
+  String get passwordChanged =>
+      'Kata sandi diubah. Perangkat lain telah dikeluarkan.';
+
+  @override
+  String get passwordCurrentIncorrect => 'Kata sandi saat ini salah.';
+
+  @override
+  String get passwordNewRejected =>
+      'Kata sandi baru tidak dapat diterima. Gunakan 8 sampai 72 karakter dan berbeda dari yang lama.';
+
+  @override
+  String get passwordMustDiffer =>
+      'Kata sandi baru harus berbeda dari yang lama.';
+
+  @override
+  String get passwordConfirmMismatch => 'Kata sandi tidak sama.';
 }

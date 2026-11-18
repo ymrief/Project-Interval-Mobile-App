@@ -8,6 +8,9 @@ import 'package:interval_app/features/auth/presentation/register_screen.dart';
 import 'package:interval_app/features/auth/presentation/session_controller.dart';
 import 'package:interval_app/features/auth/presentation/splash_screen.dart';
 import 'package:interval_app/features/dashboard/presentation/home_screen.dart';
+import 'package:interval_app/features/user/presentation/change_password_screen.dart';
+import 'package:interval_app/features/user/presentation/profile_screen.dart';
+import 'package:interval_app/features/user/presentation/timezone_picker_screen.dart';
 
 /// Aturan arah berdasarkan sesi. Fungsi murni agar mudah diuji.
 /// Mengembalikan null bila posisi sekarang sudah benar.
@@ -41,6 +44,16 @@ final routerProvider = Provider<GoRouter>((ref) {
       GoRoute(path: AppRoutes.login, builder: (_, _) => const LoginScreen()),
       GoRoute(path: AppRoutes.register, builder: (_, _) => const RegisterScreen()),
       GoRoute(path: AppRoutes.home, builder: (_, _) => const HomeScreen()),
+      GoRoute(path: AppRoutes.profile, builder: (_, _) => const ProfileScreen()),
+      GoRoute(
+        path: AppRoutes.timezonePicker,
+        // Zona terpilih dikirim lewat `extra` agar daftar menandai pilihan saat ini.
+        builder: (_, state) => TimezonePickerScreen(selected: state.extra as String?),
+      ),
+      GoRoute(
+        path: AppRoutes.changePassword,
+        builder: (_, _) => const ChangePasswordScreen(),
+      ),
     ],
   );
   ref.onDispose(router.dispose);

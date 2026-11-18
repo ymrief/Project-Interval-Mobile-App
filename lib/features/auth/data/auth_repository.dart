@@ -64,6 +64,11 @@ class AuthRepository {
       await _store.clear();
     }
   }
+
+  /// Mencabut semua refresh token pengguna di server. Berbeda dengan [logout],
+  /// kegagalan DILEMPAR: kalau server tidak sempat mencabut, perangkat lain
+  /// tetap masuk, dan keluar lokal diam-diam memberi rasa aman palsu.
+  Future<void> logoutAll() => _api.send('POST', '/api/auth/logout-all');
 }
 
 class _LoginResult {

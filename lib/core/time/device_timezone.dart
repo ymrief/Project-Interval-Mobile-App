@@ -20,3 +20,9 @@ Future<String?> readDeviceTimezone() async {
 final deviceTimezoneReaderProvider = Provider<DeviceTimezoneReader>(
       (ref) => readDeviceTimezone,
 );
+
+/// Timezone perangkat saat ini. Di-invalidate saat aplikasi kembali ke
+/// foreground, karena pengguna bisa mengubahnya di pengaturan sistem.
+final deviceTimezoneProvider = FutureProvider<String?>(
+      (ref) => ref.watch(deviceTimezoneReaderProvider)(),
+);

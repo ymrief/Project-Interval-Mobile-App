@@ -4,6 +4,7 @@ import 'package:interval_app/core/network/session_expired_signal.dart';
 import 'package:interval_app/core/storage/token_storage.dart';
 import 'package:interval_app/features/auth/data/auth_repository.dart';
 import 'package:interval_app/features/auth/domain/session_state.dart';
+import 'package:interval_app/features/auth/domain/user_profile.dart';
 
 enum RegisterOutcome {
   /// Akun dibuat dan sudah masuk.
@@ -82,6 +83,19 @@ class SessionController extends Notifier<SessionState> {
     // Tahap 5 dan seterusnya: invalidate provider data milik pengguna di sini
     // agar data akun lama tidak terlihat oleh akun berikutnya.
     if (ref.mounted) state = const SessionUnauthenticated();
+  }
+
+  /// Keluar dari SEMUA perangkat. Melempar [ApiFailure] bila server gagal
+  /// mencabut sesi; dalam kasus itu sesi di perangkat ini sengaja dipertahankan.
+  Future<void> signOutEverywhere() async {
+    await _repo.logoutAll();
+    await _store.clear();
+    if (ref.mounted) state = const SessionUnauthenticated();
+  }
+
+  /// Memperbarui profil di memori setelah PATCH berhasil.
+  void updateUser(UserProfile user) {
+    if (state is SessionAuthenticated) state = SessionAuthenticated(user);
   }
 
   /// Dipanggil saat lapisan jaringan menyatakan sesi berakhir.

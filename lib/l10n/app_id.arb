@@ -8,6 +8,7 @@
 
   "commonLoading": "Memuat…",
   "commonRetry": "Coba lagi",
+  "commonCancel": "Batal",
 
   "failureValidation": "Data yang Anda isi belum valid. Periksa kembali isian Anda.",
   "failureBadRequest": "Permintaan tidak dapat diproses. Coba lagi nanti.",
@@ -49,5 +50,43 @@
   "@homeGreeting": { "placeholders": { "name": { "type": "String" } } },
   "homeTimezone": "Zona waktu: {timezone}",
   "@homeTimezone": { "placeholders": { "timezone": { "type": "String" } } },
-  "homeLogout": "Keluar"
+  "homeLogout": "Keluar",
+
+  "profileTitle": "Profil",
+  "profileEmailHint": "Email tidak dapat diubah.",
+  "profileTimezoneLabel": "Zona waktu",
+  "profileTimezoneChangeNote": "Mengganti zona waktu akan menghitung ulang semua jadwal mendatang agar tetap pada jam setempat yang sama.",
+  "profileTimezoneRejected": "Zona waktu ini tidak diterima server. Pilih zona lain.",
+  "profileCurrentTime": "Waktu sekarang: {time}",
+  "@profileCurrentTime": { "placeholders": { "time": { "type": "String" } } },
+  "profileSave": "Simpan perubahan",
+  "profileSaved": "Profil diperbarui.",
+  "profileChangePassword": "Ganti kata sandi",
+  "profileLogout": "Keluar",
+  "profileLogoutAll": "Keluar dari semua perangkat",
+  "profileLogoutAllTitle": "Keluar dari semua perangkat?",
+  "profileLogoutAllBody": "Semua perangkat, termasuk perangkat ini, akan dikeluarkan dan harus masuk lagi.",
+  "profileLogoutAllConfirm": "Keluar semua",
+
+  "timezonePickerTitle": "Pilih zona waktu",
+  "timezoneSearchHint": "Cari zona waktu (mis. Makassar, WIB, +08:00)",
+  "timezoneNoResults": "Zona waktu tidak ditemukan.",
+  "timezoneMismatchMessage": "Zona waktu perangkat Anda ({device}) berbeda dari profil ({profile}). Perbarui profil agar jadwal mengikuti waktu setempat?",
+  "@timezoneMismatchMessage": {
+    "placeholders": { "device": { "type": "String" }, "profile": { "type": "String" } }
+  },
+  "timezoneMismatchUpdate": "Perbarui",
+  "timezoneMismatchDismiss": "Abaikan",
+
+  "passwordChangeTitle": "Ganti kata sandi",
+  "passwordChangeNote": "Setelah kata sandi diganti, semua perangkat lain akan dikeluarkan dari akun Anda.",
+  "passwordCurrentLabel": "Kata sandi saat ini",
+  "passwordNewLabel": "Kata sandi baru",
+  "passwordConfirmLabel": "Ulangi kata sandi baru",
+  "passwordChangeButton": "Ganti kata sandi",
+  "passwordChanged": "Kata sandi diubah. Perangkat lain telah dikeluarkan.",
+  "passwordCurrentIncorrect": "Kata sandi saat ini salah.",
+  "passwordNewRejected": "Kata sandi baru tidak dapat diterima. Gunakan 8 sampai 72 karakter dan berbeda dari yang lama.",
+  "passwordMustDiffer": "Kata sandi baru harus berbeda dari yang lama.",
+  "passwordConfirmMismatch": "Kata sandi tidak sama."
 }
