@@ -98,3 +98,6 @@ Duration untilNextLocalMidnight(String timeZoneName, {required DateTime nowUtc})
   final nextMidnight = tz.TZDateTime(location, now.year, now.month, now.day + 1);
   return nextMidnight.difference(now);
 }
+
+/// Contoh: `12 Nov`.
+String formatDayMonthId(DateTime date) => DateFormat('d MMM', 'id').format(date);

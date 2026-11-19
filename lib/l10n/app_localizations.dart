@@ -1317,6 +1317,222 @@ abstract class AppLocalizations {
   /// In id, this message translates to:
   /// **'Dosis ini sudah dibatalkan dan tidak bisa diubah.'**
   String get logStatusRejectedCancelled;
+
+  /// No description provided for @homeHistory.
+  ///
+  /// In id, this message translates to:
+  /// **'Riwayat dosis'**
+  String get homeHistory;
+
+  /// No description provided for @homeAdherence.
+  ///
+  /// In id, this message translates to:
+  /// **'Kepatuhan'**
+  String get homeAdherence;
+
+  /// No description provided for @historyTitle.
+  ///
+  /// In id, this message translates to:
+  /// **'Riwayat'**
+  String get historyTitle;
+
+  /// No description provided for @historyTotal.
+  ///
+  /// In id, this message translates to:
+  /// **'{count} dosis'**
+  String historyTotal(int count);
+
+  /// No description provided for @historyEmpty.
+  ///
+  /// In id, this message translates to:
+  /// **'Tidak ada dosis pada filter ini.'**
+  String get historyEmpty;
+
+  /// No description provided for @historyRangeLast30.
+  ///
+  /// In id, this message translates to:
+  /// **'30 hari terakhir'**
+  String get historyRangeLast30;
+
+  /// No description provided for @historyRangeLast7.
+  ///
+  /// In id, this message translates to:
+  /// **'7 hari terakhir'**
+  String get historyRangeLast7;
+
+  /// No description provided for @historyRangeToday.
+  ///
+  /// In id, this message translates to:
+  /// **'Hari ini'**
+  String get historyRangeToday;
+
+  /// No description provided for @historyRangeUpcoming.
+  ///
+  /// In id, this message translates to:
+  /// **'Mendatang (2 hari)'**
+  String get historyRangeUpcoming;
+
+  /// No description provided for @historyRangeCustom.
+  ///
+  /// In id, this message translates to:
+  /// **'Pilih tanggal…'**
+  String get historyRangeCustom;
+
+  /// No description provided for @historyRangeText.
+  ///
+  /// In id, this message translates to:
+  /// **'{from} – {to}'**
+  String historyRangeText(String from, String to);
+
+  /// No description provided for @historyRangeTooLong.
+  ///
+  /// In id, this message translates to:
+  /// **'Rentang tanggal maksimal 366 hari.'**
+  String get historyRangeTooLong;
+
+  /// No description provided for @historyRangeInvalid.
+  ///
+  /// In id, this message translates to:
+  /// **'Rentang tanggal tidak diterima. Pilih rentang lain.'**
+  String get historyRangeInvalid;
+
+  /// No description provided for @historyStatusAll.
+  ///
+  /// In id, this message translates to:
+  /// **'Semua status'**
+  String get historyStatusAll;
+
+  /// No description provided for @historyMedicationAll.
+  ///
+  /// In id, this message translates to:
+  /// **'Semua obat'**
+  String get historyMedicationAll;
+
+  /// No description provided for @historyMedicationLabel.
+  ///
+  /// In id, this message translates to:
+  /// **'Obat: {name}'**
+  String historyMedicationLabel(String name);
+
+  /// No description provided for @historyMedicationPick.
+  ///
+  /// In id, this message translates to:
+  /// **'Pilih obat'**
+  String get historyMedicationPick;
+
+  /// No description provided for @historyMedicationUnknown.
+  ///
+  /// In id, this message translates to:
+  /// **'terpilih'**
+  String get historyMedicationUnknown;
+
+  /// No description provided for @logDetailTitle.
+  ///
+  /// In id, this message translates to:
+  /// **'Detail dosis'**
+  String get logDetailTitle;
+
+  /// No description provided for @logScheduledAt.
+  ///
+  /// In id, this message translates to:
+  /// **'Dijadwalkan: {time}'**
+  String logScheduledAt(String time);
+
+  /// No description provided for @logActionAt.
+  ///
+  /// In id, this message translates to:
+  /// **'Dicatat: {time}'**
+  String logActionAt(String time);
+
+  /// No description provided for @logNotesLabel.
+  ///
+  /// In id, this message translates to:
+  /// **'Catatan'**
+  String get logNotesLabel;
+
+  /// No description provided for @logNotesSave.
+  ///
+  /// In id, this message translates to:
+  /// **'Simpan catatan'**
+  String get logNotesSave;
+
+  /// No description provided for @logNotesSaved.
+  ///
+  /// In id, this message translates to:
+  /// **'Catatan disimpan.'**
+  String get logNotesSaved;
+
+  /// No description provided for @logNotesLockedMissed.
+  ///
+  /// In id, this message translates to:
+  /// **'Tandai dosis ini (diminum terlambat atau dilewati) untuk menambah atau mengubah catatan.'**
+  String get logNotesLockedMissed;
+
+  /// No description provided for @logCancelledNote.
+  ///
+  /// In id, this message translates to:
+  /// **'Dosis ini dibatalkan karena jadwal atau obat berubah, sehingga tidak bisa diubah.'**
+  String get logCancelledNote;
+
+  /// No description provided for @logStatusUpdated.
+  ///
+  /// In id, this message translates to:
+  /// **'Status diperbarui.'**
+  String get logStatusUpdated;
+
+  /// No description provided for @adherenceTitle.
+  ///
+  /// In id, this message translates to:
+  /// **'Kepatuhan'**
+  String get adherenceTitle;
+
+  /// No description provided for @adherenceHeadline.
+  ///
+  /// In id, this message translates to:
+  /// **'Kepatuhan'**
+  String get adherenceHeadline;
+
+  /// No description provided for @adherenceFormula.
+  ///
+  /// In id, this message translates to:
+  /// **'Kepatuhan = diminum ÷ (diminum + dilewati + terlewat). Dosis yang belum diminum dan yang dibatalkan tidak dihitung.'**
+  String get adherenceFormula;
+
+  /// No description provided for @adherenceTotal.
+  ///
+  /// In id, this message translates to:
+  /// **'Total dijadwalkan'**
+  String get adherenceTotal;
+
+  /// No description provided for @adherenceNoData.
+  ///
+  /// In id, this message translates to:
+  /// **'Belum ada dosis yang dihitung pada rentang ini.'**
+  String get adherenceNoData;
+
+  /// No description provided for @adherenceDistribution.
+  ///
+  /// In id, this message translates to:
+  /// **'Sebaran status'**
+  String get adherenceDistribution;
+
+  /// No description provided for @adherenceTrend.
+  ///
+  /// In id, this message translates to:
+  /// **'Kepatuhan per periode'**
+  String get adherenceTrend;
+
+  /// No description provided for @adherenceTrendBucket.
+  ///
+  /// In id, this message translates to:
+  /// **'Setiap batang = {days} hari (angka di atas batang dalam persen)'**
+  String adherenceTrendBucket(int days);
+
+  /// No description provided for @adherenceTrendFailed.
+  ///
+  /// In id, this message translates to:
+  /// **'Gagal memuat grafik per periode.'**
+  String get adherenceTrendFailed;
 }
 
 class _AppLocalizationsDelegate

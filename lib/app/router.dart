@@ -15,6 +15,9 @@ import 'package:interval_app/features/user/presentation/change_password_screen.d
 import 'package:interval_app/features/user/presentation/profile_screen.dart';
 import 'package:interval_app/features/user/presentation/timezone_picker_screen.dart';
 import 'package:interval_app/features/schedule/presentation/schedule_form_screen.dart';
+import 'package:interval_app/features/tracking/presentation/adherence_screen.dart';
+import 'package:interval_app/features/tracking/presentation/history_screen.dart';
+import 'package:interval_app/features/tracking/presentation/log_detail_screen.dart';
 
 /// Aturan arah berdasarkan sesi. Fungsi murni agar mudah diuji.
 /// Mengembalikan null bila posisi sekarang sudah benar.
@@ -89,6 +92,12 @@ final routerProvider = Provider<GoRouter>((ref) {
           scheduleId: state.pathParameters['scheduleId']!,
         ),
       ),
+      GoRoute(path: AppRoutes.history, builder: (_, _) => const HistoryScreen()),
+      GoRoute(
+        path: AppRoutes.logDetailPattern,
+        builder: (_, state) => LogDetailScreen(id: state.pathParameters['id']!),
+      ),
+      GoRoute(path: AppRoutes.adherence, builder: (_, _) => const AdherenceScreen()),
     ],
   );
   ref.onDispose(router.dispose);

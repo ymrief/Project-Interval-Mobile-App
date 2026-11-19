@@ -239,5 +239,52 @@
 
   "logStatusRejected": "Status dosis tidak dapat diubah.",
   "logStatusRejectedMissed": "Dosis ini sudah melewati batas waktu, sehingga tidak bisa dikembalikan ke belum diminum.",
-  "logStatusRejectedCancelled": "Dosis ini sudah dibatalkan dan tidak bisa diubah."
+  "logStatusRejectedCancelled": "Dosis ini sudah dibatalkan dan tidak bisa diubah.",
+  "homeHistory": "Riwayat dosis",
+  "homeAdherence": "Kepatuhan",
+
+  "historyTitle": "Riwayat",
+  "historyTotal": "{count} dosis",
+  "@historyTotal": { "placeholders": { "count": { "type": "int" } } },
+  "historyEmpty": "Tidak ada dosis pada filter ini.",
+  "historyRangeLast30": "30 hari terakhir",
+  "historyRangeLast7": "7 hari terakhir",
+  "historyRangeToday": "Hari ini",
+  "historyRangeUpcoming": "Mendatang (2 hari)",
+  "historyRangeCustom": "Pilih tanggal…",
+  "historyRangeText": "{from} – {to}",
+  "@historyRangeText": {
+    "placeholders": { "from": { "type": "String" }, "to": { "type": "String" } }
+  },
+  "historyRangeTooLong": "Rentang tanggal maksimal 366 hari.",
+  "historyRangeInvalid": "Rentang tanggal tidak diterima. Pilih rentang lain.",
+  "historyStatusAll": "Semua status",
+  "historyMedicationAll": "Semua obat",
+  "historyMedicationLabel": "Obat: {name}",
+  "@historyMedicationLabel": { "placeholders": { "name": { "type": "String" } } },
+  "historyMedicationPick": "Pilih obat",
+  "historyMedicationUnknown": "terpilih",
+
+  "logDetailTitle": "Detail dosis",
+  "logScheduledAt": "Dijadwalkan: {time}",
+  "@logScheduledAt": { "placeholders": { "time": { "type": "String" } } },
+  "logActionAt": "Dicatat: {time}",
+  "@logActionAt": { "placeholders": { "time": { "type": "String" } } },
+  "logNotesLabel": "Catatan",
+  "logNotesSave": "Simpan catatan",
+  "logNotesSaved": "Catatan disimpan.",
+  "logNotesLockedMissed": "Tandai dosis ini (diminum terlambat atau dilewati) untuk menambah atau mengubah catatan.",
+  "logCancelledNote": "Dosis ini dibatalkan karena jadwal atau obat berubah, sehingga tidak bisa diubah.",
+  "logStatusUpdated": "Status diperbarui.",
+
+  "adherenceTitle": "Kepatuhan",
+  "adherenceHeadline": "Kepatuhan",
+  "adherenceFormula": "Kepatuhan = diminum ÷ (diminum + dilewati + terlewat). Dosis yang belum diminum dan yang dibatalkan tidak dihitung.",
+  "adherenceTotal": "Total dijadwalkan",
+  "adherenceNoData": "Belum ada dosis yang dihitung pada rentang ini.",
+  "adherenceDistribution": "Sebaran status",
+  "adherenceTrend": "Kepatuhan per periode",
+  "adherenceTrendBucket": "Setiap batang = {days} hari (angka di atas batang dalam persen)",
+  "@adherenceTrendBucket": { "placeholders": { "days": { "type": "int" } } },
+  "adherenceTrendFailed": "Gagal memuat grafik per periode."
 }

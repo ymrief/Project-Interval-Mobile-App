@@ -74,6 +74,26 @@ class HomeScreen extends ConsumerWidget {
                 onTap: () => context.push(AppRoutes.medications),
               ),
             ),
+            const SizedBox(height: 8),
+            Card(
+              child: ListTile(
+                key: const Key('home_history'),
+                leading: const Icon(Icons.history),
+                title: Text(l10n.homeHistory),
+                trailing: const Icon(Icons.chevron_right),
+                onTap: () => context.push(AppRoutes.history),
+              ),
+            ),
+            const SizedBox(height: 8),
+            Card(
+              child: ListTile(
+                key: const Key('home_adherence'),
+                leading: const Icon(Icons.insights_outlined),
+                title: Text(l10n.homeAdherence),
+                trailing: const Icon(Icons.chevron_right),
+                onTap: () => context.push(AppRoutes.adherence),
+              ),
+            ),
             if (env.isDev) ...[
               const SizedBox(height: 32),
               const _DevTools(),

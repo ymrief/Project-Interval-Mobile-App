@@ -676,4 +676,129 @@ class AppLocalizationsId extends AppLocalizations {
   @override
   String get logStatusRejectedCancelled =>
       'Dosis ini sudah dibatalkan dan tidak bisa diubah.';
+
+  @override
+  String get homeHistory => 'Riwayat dosis';
+
+  @override
+  String get homeAdherence => 'Kepatuhan';
+
+  @override
+  String get historyTitle => 'Riwayat';
+
+  @override
+  String historyTotal(int count) {
+    return '$count dosis';
+  }
+
+  @override
+  String get historyEmpty => 'Tidak ada dosis pada filter ini.';
+
+  @override
+  String get historyRangeLast30 => '30 hari terakhir';
+
+  @override
+  String get historyRangeLast7 => '7 hari terakhir';
+
+  @override
+  String get historyRangeToday => 'Hari ini';
+
+  @override
+  String get historyRangeUpcoming => 'Mendatang (2 hari)';
+
+  @override
+  String get historyRangeCustom => 'Pilih tanggal…';
+
+  @override
+  String historyRangeText(String from, String to) {
+    return '$from – $to';
+  }
+
+  @override
+  String get historyRangeTooLong => 'Rentang tanggal maksimal 366 hari.';
+
+  @override
+  String get historyRangeInvalid =>
+      'Rentang tanggal tidak diterima. Pilih rentang lain.';
+
+  @override
+  String get historyStatusAll => 'Semua status';
+
+  @override
+  String get historyMedicationAll => 'Semua obat';
+
+  @override
+  String historyMedicationLabel(String name) {
+    return 'Obat: $name';
+  }
+
+  @override
+  String get historyMedicationPick => 'Pilih obat';
+
+  @override
+  String get historyMedicationUnknown => 'terpilih';
+
+  @override
+  String get logDetailTitle => 'Detail dosis';
+
+  @override
+  String logScheduledAt(String time) {
+    return 'Dijadwalkan: $time';
+  }
+
+  @override
+  String logActionAt(String time) {
+    return 'Dicatat: $time';
+  }
+
+  @override
+  String get logNotesLabel => 'Catatan';
+
+  @override
+  String get logNotesSave => 'Simpan catatan';
+
+  @override
+  String get logNotesSaved => 'Catatan disimpan.';
+
+  @override
+  String get logNotesLockedMissed =>
+      'Tandai dosis ini (diminum terlambat atau dilewati) untuk menambah atau mengubah catatan.';
+
+  @override
+  String get logCancelledNote =>
+      'Dosis ini dibatalkan karena jadwal atau obat berubah, sehingga tidak bisa diubah.';
+
+  @override
+  String get logStatusUpdated => 'Status diperbarui.';
+
+  @override
+  String get adherenceTitle => 'Kepatuhan';
+
+  @override
+  String get adherenceHeadline => 'Kepatuhan';
+
+  @override
+  String get adherenceFormula =>
+      'Kepatuhan = diminum ÷ (diminum + dilewati + terlewat). Dosis yang belum diminum dan yang dibatalkan tidak dihitung.';
+
+  @override
+  String get adherenceTotal => 'Total dijadwalkan';
+
+  @override
+  String get adherenceNoData =>
+      'Belum ada dosis yang dihitung pada rentang ini.';
+
+  @override
+  String get adherenceDistribution => 'Sebaran status';
+
+  @override
+  String get adherenceTrend => 'Kepatuhan per periode';
+
+  @override
+  String adherenceTrendBucket(int days) {
+    return 'Setiap batang = $days hari (angka di atas batang dalam persen)';
+  }
+
+  @override
+  String get adherenceTrendFailed => 'Gagal memuat grafik per periode.';
 }

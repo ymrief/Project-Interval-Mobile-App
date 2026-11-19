@@ -23,4 +23,10 @@ abstract final class AppRoutes {
       '/medications/$medicationId/schedules/new';
   static String scheduleEdit(String medicationId, String scheduleId) =>
       '/medications/$medicationId/schedules/$scheduleId/edit';
+
+  static const history = '/history';
+  static const logDetailPattern = '/history/:id';
+  static const adherence = '/adherence';
+
+  static String logDetail(String id) => '/history/$id';
 }
