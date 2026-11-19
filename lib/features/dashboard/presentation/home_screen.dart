@@ -10,7 +10,9 @@ import 'package:interval_app/features/auth/presentation/session_controller.dart'
 import 'package:interval_app/features/user/presentation/timezone_mismatch_banner.dart';
 import 'package:interval_app/l10n/app_localizations.dart';
 import 'package:material_ui/material_ui.dart';
-import 'package:interval_app/features/dashboard/presentation/dashboard_providers.dart';
+import 'package:interval_app/core/network/failure_message.dart';
+import 'package:interval_app/features/dashboard/presentation/dashboard_controller.dart';
+import 'package:interval_app/features/dashboard/presentation/dashboard_summary_card.dart';
 import 'package:interval_app/features/dashboard/presentation/today_doses_section.dart';
 
 class HomeScreen extends ConsumerWidget {
@@ -37,11 +39,12 @@ class HomeScreen extends ConsumerWidget {
       ),
       body: RefreshIndicator(
         onRefresh: () async {
-          ref.invalidate(todayDosesProvider);
-          try {
-            final _ = await ref.refresh(todayDosesProvider.future);
-          } on Object {
-            // Kegagalannya ditampilkan oleh bagian dosis hari ini sendiri.
+          final messenger = ScaffoldMessenger.of(context);
+          final failure = await ref.read(dashboardProvider.notifier).refresh();
+          if (failure != null) {
+            messenger.showSnackBar(
+              SnackBar(content: Text(failureMessage(l10n, failure))),
+            );
           }
         },
         child: ListView(
@@ -57,6 +60,8 @@ class HomeScreen extends ConsumerWidget {
               const SizedBox(height: 8),
               Text(l10n.homeTimezone(user.timezone)),
             ],
+            const SizedBox(height: 24),
+            const DashboardSummaryCard(),
             const SizedBox(height: 24),
             const TodayDosesSection(),
             const SizedBox(height: 24),

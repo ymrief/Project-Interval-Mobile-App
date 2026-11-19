@@ -46,4 +46,19 @@ class TodayDose {
   final LogStatus status;
   final DateTime? actionAt;
   final String? instructions;
+
+  /// Salinan dengan status baru. [actionAt] diberikan eksplisit (termasuk null,
+  /// untuk kembali ke PENDING), jadi bukan `copyWith` biasa.
+  TodayDose withStatus(LogStatus status, DateTime? actionAt) => TodayDose(
+    logId: logId,
+    medicationId: medicationId,
+    medicationName: medicationName,
+    dosage: dosage,
+    doseQuantity: doseQuantity,
+    doseUnit: doseUnit,
+    scheduledAt: scheduledAt,
+    status: status,
+    actionAt: actionAt,
+    instructions: instructions,
+  );
 }

@@ -1,6 +1,8 @@
+import 'dart:async';
+
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:interval_app/features/auth/presentation/current_user.dart';
-import 'package:interval_app/features/dashboard/presentation/dashboard_providers.dart';
+import 'package:interval_app/features/dashboard/presentation/dashboard_controller.dart';
 import 'package:interval_app/features/schedule/data/schedule_repository.dart';
 import 'package:interval_app/features/schedule/domain/schedule.dart';
 import 'package:interval_app/features/schedule/domain/schedule_input.dart';
@@ -53,7 +55,8 @@ class ScheduleActions {
 
   void _refresh(String medicationId) {
     _ref.invalidate(schedulesForMedicationProvider(medicationId));
-    _ref.invalidate(todayDosesProvider);
+    // refresh() (bukan invalidate) agar daftar tetap tampil selama dimuat ulang.
+    unawaited(_ref.read(dashboardProvider.notifier).refresh());
   }
 }
 

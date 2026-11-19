@@ -15,7 +15,7 @@ import 'package:interval_app/features/tracking/domain/log_status.dart';
 import 'package:interval_app/l10n/app_localizations_id.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:mocktail/mocktail.dart';
-
+import '../../helpers/dashboard_fixtures.dart';
 import '../../helpers/app_harness.dart';
 import '../../helpers/fake_schedule_pickers.dart';
 import '../../helpers/medication_fixtures.dart';
@@ -52,6 +52,7 @@ void main() {
     schedules = _MockScheduleRepository();
     dashboard = _MockDashboardRepository();
     when(() => dashboard.today()).thenAnswer((_) async => const []);
+    when(() => dashboard.summary()).thenAnswer((_) async => fakeSummary());
   });
 
   /// Membuka detail obat [medication] dengan jadwal [existing].

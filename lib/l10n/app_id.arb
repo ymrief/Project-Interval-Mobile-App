@@ -218,5 +218,26 @@
   "scheduleTimeDuplicate": "Sama dengan entri jam lain.",
   "scheduleDayRequired": "Pilih minimal satu hari.",
   "scheduleTimeInvalid": "Jam tidak valid.",
-  "scheduleDayInvalid": "Hari tidak valid."
+  "scheduleDayInvalid": "Hari tidak valid.",
+  "summaryTitle": "Ringkasan hari ini",
+  "summaryProgress": "{taken} dari {scheduled} dosis sudah diminum",
+  "@summaryProgress": {
+    "placeholders": { "taken": { "type": "int" }, "scheduled": { "type": "int" } }
+  },
+  "summaryTaken": "Diminum",
+  "summarySkipped": "Dilewati",
+  "summaryPending": "Belum",
+  "summaryMissed": "Terlewat",
+  "summaryWeeklyAdherence": "Kepatuhan 7 hari",
+  "summaryActiveMedications": "Obat aktif",
+  "summaryNoValue": "-",
+
+  "doseActionTaken": "Diminum",
+  "doseActionTakenLate": "Diminum terlambat",
+  "doseActionSkip": "Lewati",
+  "doseActionUndo": "Batalkan",
+
+  "logStatusRejected": "Status dosis tidak dapat diubah.",
+  "logStatusRejectedMissed": "Dosis ini sudah melewati batas waktu, sehingga tidak bisa dikembalikan ke belum diminum.",
+  "logStatusRejectedCancelled": "Dosis ini sudah dibatalkan dan tidak bisa diubah."
 }

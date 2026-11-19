@@ -1221,6 +1221,102 @@ abstract class AppLocalizations {
   /// In id, this message translates to:
   /// **'Hari tidak valid.'**
   String get scheduleDayInvalid;
+
+  /// No description provided for @summaryTitle.
+  ///
+  /// In id, this message translates to:
+  /// **'Ringkasan hari ini'**
+  String get summaryTitle;
+
+  /// No description provided for @summaryProgress.
+  ///
+  /// In id, this message translates to:
+  /// **'{taken} dari {scheduled} dosis sudah diminum'**
+  String summaryProgress(int taken, int scheduled);
+
+  /// No description provided for @summaryTaken.
+  ///
+  /// In id, this message translates to:
+  /// **'Diminum'**
+  String get summaryTaken;
+
+  /// No description provided for @summarySkipped.
+  ///
+  /// In id, this message translates to:
+  /// **'Dilewati'**
+  String get summarySkipped;
+
+  /// No description provided for @summaryPending.
+  ///
+  /// In id, this message translates to:
+  /// **'Belum'**
+  String get summaryPending;
+
+  /// No description provided for @summaryMissed.
+  ///
+  /// In id, this message translates to:
+  /// **'Terlewat'**
+  String get summaryMissed;
+
+  /// No description provided for @summaryWeeklyAdherence.
+  ///
+  /// In id, this message translates to:
+  /// **'Kepatuhan 7 hari'**
+  String get summaryWeeklyAdherence;
+
+  /// No description provided for @summaryActiveMedications.
+  ///
+  /// In id, this message translates to:
+  /// **'Obat aktif'**
+  String get summaryActiveMedications;
+
+  /// No description provided for @summaryNoValue.
+  ///
+  /// In id, this message translates to:
+  /// **'-'**
+  String get summaryNoValue;
+
+  /// No description provided for @doseActionTaken.
+  ///
+  /// In id, this message translates to:
+  /// **'Diminum'**
+  String get doseActionTaken;
+
+  /// No description provided for @doseActionTakenLate.
+  ///
+  /// In id, this message translates to:
+  /// **'Diminum terlambat'**
+  String get doseActionTakenLate;
+
+  /// No description provided for @doseActionSkip.
+  ///
+  /// In id, this message translates to:
+  /// **'Lewati'**
+  String get doseActionSkip;
+
+  /// No description provided for @doseActionUndo.
+  ///
+  /// In id, this message translates to:
+  /// **'Batalkan'**
+  String get doseActionUndo;
+
+  /// No description provided for @logStatusRejected.
+  ///
+  /// In id, this message translates to:
+  /// **'Status dosis tidak dapat diubah.'**
+  String get logStatusRejected;
+
+  /// No description provided for @logStatusRejectedMissed.
+  ///
+  /// In id, this message translates to:
+  /// **'Dosis ini sudah melewati batas waktu, sehingga tidak bisa dikembalikan ke belum diminum.'**
+  String get logStatusRejectedMissed;
+
+  /// No description provided for @logStatusRejectedCancelled.
+  ///
+  /// In id, this message translates to:
+  /// **'Dosis ini sudah dibatalkan dan tidak bisa diubah.'**
+  String get logStatusRejectedCancelled;
 }
 
 class _AppLocalizationsDelegate

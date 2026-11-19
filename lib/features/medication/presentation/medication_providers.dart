@@ -1,6 +1,8 @@
+import 'dart:async';
+
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:interval_app/features/auth/presentation/current_user.dart';
-import 'package:interval_app/features/dashboard/presentation/dashboard_providers.dart';
+import 'package:interval_app/features/dashboard/presentation/dashboard_controller.dart';
 import 'package:interval_app/features/medication/data/medication_repository.dart';
 import 'package:interval_app/features/medication/domain/medication.dart';
 import 'package:interval_app/features/medication/domain/medication_input.dart';
@@ -54,7 +56,8 @@ class MedicationActions {
   /// jadi jadwal dan daftar dosis hari ini ikut disegarkan.
   void _refreshDerived(String medicationId) {
     _ref.invalidate(schedulesForMedicationProvider(medicationId));
-    _ref.invalidate(todayDosesProvider);
+    // refresh() (bukan invalidate) agar daftar tetap tampil selama dimuat ulang.
+    unawaited(_ref.read(dashboardProvider.notifier).refresh());
   }
 }
 

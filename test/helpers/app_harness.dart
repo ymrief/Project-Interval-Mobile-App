@@ -13,7 +13,8 @@ import 'package:interval_app/features/dashboard/data/dashboard_repository.dart';
 import 'package:interval_app/features/schedule/data/schedule_repository.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:mocktail/mocktail.dart';
-
+import 'package:interval_app/core/time/timer_factory.dart';
+import 'fake_timers.dart';
 import 'fake_repositories.dart';
 import 'in_memory_token_storage.dart';
 
@@ -32,6 +33,8 @@ Future<void> pumpAuthenticatedApp(
     WidgetTester tester, {
       DashboardRepository? dashboardRepository,
       ScheduleRepository? scheduleRepository,
+      FakeTimers? timers,
+      DateTime Function()? clock,
       List<Override> overrides = const [],
     }) async {
   // Layar tinggi supaya semua tombol terlihat tanpa menggulir.
@@ -64,6 +67,8 @@ Future<void> pumpAuthenticatedApp(
         scheduleRepositoryProvider.overrideWithValue(
           scheduleRepository ?? EmptyScheduleRepository(),
         ),
+        // Timer tengah malam tidak boleh berjalan sungguhan di test.
+        timerFactoryProvider.overrideWithValue((timers ?? FakeTimers()).call),
         // 12 Nov 2026 13:00 UTC = 20:00 di Jakarta.
         clockProvider.overrideWithValue(() => DateTime.utc(2026, 11, 12, 13)),
         deviceTimezoneReaderProvider.overrideWithValue(() async => 'Asia/Jakarta'),

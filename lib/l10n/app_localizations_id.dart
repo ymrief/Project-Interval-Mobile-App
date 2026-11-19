@@ -624,4 +624,56 @@ class AppLocalizationsId extends AppLocalizations {
 
   @override
   String get scheduleDayInvalid => 'Hari tidak valid.';
+
+  @override
+  String get summaryTitle => 'Ringkasan hari ini';
+
+  @override
+  String summaryProgress(int taken, int scheduled) {
+    return '$taken dari $scheduled dosis sudah diminum';
+  }
+
+  @override
+  String get summaryTaken => 'Diminum';
+
+  @override
+  String get summarySkipped => 'Dilewati';
+
+  @override
+  String get summaryPending => 'Belum';
+
+  @override
+  String get summaryMissed => 'Terlewat';
+
+  @override
+  String get summaryWeeklyAdherence => 'Kepatuhan 7 hari';
+
+  @override
+  String get summaryActiveMedications => 'Obat aktif';
+
+  @override
+  String get summaryNoValue => '-';
+
+  @override
+  String get doseActionTaken => 'Diminum';
+
+  @override
+  String get doseActionTakenLate => 'Diminum terlambat';
+
+  @override
+  String get doseActionSkip => 'Lewati';
+
+  @override
+  String get doseActionUndo => 'Batalkan';
+
+  @override
+  String get logStatusRejected => 'Status dosis tidak dapat diubah.';
+
+  @override
+  String get logStatusRejectedMissed =>
+      'Dosis ini sudah melewati batas waktu, sehingga tidak bisa dikembalikan ke belum diminum.';
+
+  @override
+  String get logStatusRejectedCancelled =>
+      'Dosis ini sudah dibatalkan dan tidak bisa diubah.';
 }

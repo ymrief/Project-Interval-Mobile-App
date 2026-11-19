@@ -87,3 +87,14 @@ String weekdayShortId(int dayOfWeek) =>
 
 String weekdayLongId(int dayOfWeek) =>
     DateFormat('EEEE', 'id').format(DateTime.utc(2026, 11, 1 + dayOfWeek));
+
+/// Lama waktu sampai tengah malam LOKAL berikutnya di zona [timeZoneName].
+/// Dihitung dengan aritmetika kalender zona itu (bukan 24 jam tetap), jadi hari
+/// dengan perubahan DST menghasilkan 23 atau 25 jam. Tepat pada tengah malam
+/// menghasilkan satu hari penuh berikutnya.
+Duration untilNextLocalMidnight(String timeZoneName, {required DateTime nowUtc}) {
+  final location = tz.getLocation(timeZoneName);
+  final now = tz.TZDateTime.from(nowUtc.toUtc(), location);
+  final nextMidnight = tz.TZDateTime(location, now.year, now.month, now.day + 1);
+  return nextMidnight.difference(now);
+}
