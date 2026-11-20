@@ -1,3 +1,5 @@
+import 'dart:async';
+
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:interval_app/core/network/api_exception.dart';
 import 'package:interval_app/core/network/session_expired_signal.dart';
@@ -5,6 +7,7 @@ import 'package:interval_app/core/storage/token_storage.dart';
 import 'package:interval_app/features/auth/data/auth_repository.dart';
 import 'package:interval_app/features/auth/domain/session_state.dart';
 import 'package:interval_app/features/auth/domain/user_profile.dart';
+import 'package:interval_app/features/notification/application/device_registration.dart';
 
 enum RegisterOutcome {
   /// Akun dibuat dan sudah masuk.
@@ -79,6 +82,8 @@ class SessionController extends Notifier<SessionState> {
   }
 
   Future<void> signOut() async {
+    // Sebelum token dihapus: DELETE /api/devices butuh Bearer.
+    await _unregisterDevice();
     await _repo.logout();
     if (ref.mounted) state = const SessionUnauthenticated();
   }
@@ -86,9 +91,37 @@ class SessionController extends Notifier<SessionState> {
   /// Keluar dari SEMUA perangkat. Melempar [ApiFailure] bila server gagal
   /// mencabut sesi; dalam kasus itu sesi di perangkat ini sengaja dipertahankan.
   Future<void> signOutEverywhere() async {
-    await _repo.logoutAll();
+    await _unregisterDevice();
+    try {
+      await _repo.logoutAll();
+    } on ApiFailure {
+      // Sesi tetap berjalan, jadi perangkat ini harus tetap menerima pengingat.
+      unawaited(_registerDevice());
+      rethrow;
+    }
     await _store.clear();
     if (ref.mounted) state = const SessionUnauthenticated();
+  }
+
+  /// Best effort: kegagalan apa pun (termasuk provider belum dikonfigurasi di
+  /// test) tidak boleh menghalangi keluar.
+  Future<void> _unregisterDevice() async {
+    try {
+      await ref
+          .read(deviceRegistrationProvider)
+          .unregister()
+          .timeout(const Duration(seconds: 5));
+    } on Object {
+      // diabaikan: termasuk TimeoutException
+    }
+  }
+
+  Future<void> _registerDevice() async {
+    try {
+      await ref.read(deviceRegistrationProvider).sync();
+    } on Object {
+      // diabaikan
+    }
   }
 
   /// Memperbarui profil di memori setelah PATCH berhasil.

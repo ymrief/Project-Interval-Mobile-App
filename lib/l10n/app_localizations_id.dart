@@ -801,4 +801,98 @@ class AppLocalizationsId extends AppLocalizations {
 
   @override
   String get adherenceTrendFailed => 'Gagal memuat grafik per periode.';
+
+  @override
+  String get profileNotifications => 'Notifikasi';
+
+  @override
+  String get notificationSettingsTitle => 'Pengaturan notifikasi';
+
+  @override
+  String get notificationHistoryTitle => 'Riwayat notifikasi';
+
+  @override
+  String get notificationHistoryEmpty => 'Belum ada notifikasi.';
+
+  @override
+  String get prefEnabled => 'Notifikasi pengingat';
+
+  @override
+  String get prefEnabledSubtitle =>
+      'Terima pengingat saat waktunya minum obat.';
+
+  @override
+  String get prefSound => 'Suara';
+
+  @override
+  String get prefSoundNote =>
+      'Berlaku untuk notifikasi saat aplikasi terbuka. Di Android 8 ke atas, suara notifikasi saat aplikasi tertutup mengikuti pengaturan sistem.';
+
+  @override
+  String get prefReminderBefore => 'Pengingat lebih awal';
+
+  @override
+  String get prefReminderOnTime => 'Tepat waktu saja';
+
+  @override
+  String prefReminderMinutes(int minutes) {
+    return '$minutes menit sebelumnya';
+  }
+
+  @override
+  String get prefReminderCustom => 'Menit sebelumnya (0 sampai 1440)';
+
+  @override
+  String get prefReminderApply => 'Terapkan';
+
+  @override
+  String get prefReminderInvalid => 'Isi dengan angka bulat 0 sampai 1440.';
+
+  @override
+  String get permissionTitle => 'Izin notifikasi';
+
+  @override
+  String get permissionGranted => 'Izin notifikasi sudah diberikan.';
+
+  @override
+  String get permissionNotDetermined => 'Izin notifikasi belum diberikan.';
+
+  @override
+  String get permissionDenied =>
+      'Izin notifikasi ditolak. Aktifkan lewat Pengaturan > Aplikasi > Interval > Notifikasi.';
+
+  @override
+  String get permissionUnavailable =>
+      'Notifikasi tidak tersedia di build ini (Firebase belum dikonfigurasi).';
+
+  @override
+  String get permissionEnable => 'Aktifkan notifikasi';
+
+  @override
+  String get homePermissionTitle => 'Aktifkan notifikasi';
+
+  @override
+  String get homePermissionBody =>
+      'Izinkan notifikasi agar Anda diingatkan tepat waktu saat waktunya minum obat.';
+
+  @override
+  String get notificationTypeReminder => 'Waktunya minum obat';
+
+  @override
+  String get notificationTypePre => 'Sebentar lagi waktunya minum obat';
+
+  @override
+  String get notificationTypeMissed => 'Dosis terlewat';
+
+  @override
+  String get notificationTypeUnknown => 'Notifikasi';
+
+  @override
+  String get deliveryQueued => 'Antre';
+
+  @override
+  String get deliverySent => 'Terkirim';
+
+  @override
+  String get deliveryFailed => 'Gagal';
 }

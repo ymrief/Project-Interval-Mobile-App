@@ -1533,6 +1533,180 @@ abstract class AppLocalizations {
   /// In id, this message translates to:
   /// **'Gagal memuat grafik per periode.'**
   String get adherenceTrendFailed;
+
+  /// No description provided for @profileNotifications.
+  ///
+  /// In id, this message translates to:
+  /// **'Notifikasi'**
+  String get profileNotifications;
+
+  /// No description provided for @notificationSettingsTitle.
+  ///
+  /// In id, this message translates to:
+  /// **'Pengaturan notifikasi'**
+  String get notificationSettingsTitle;
+
+  /// No description provided for @notificationHistoryTitle.
+  ///
+  /// In id, this message translates to:
+  /// **'Riwayat notifikasi'**
+  String get notificationHistoryTitle;
+
+  /// No description provided for @notificationHistoryEmpty.
+  ///
+  /// In id, this message translates to:
+  /// **'Belum ada notifikasi.'**
+  String get notificationHistoryEmpty;
+
+  /// No description provided for @prefEnabled.
+  ///
+  /// In id, this message translates to:
+  /// **'Notifikasi pengingat'**
+  String get prefEnabled;
+
+  /// No description provided for @prefEnabledSubtitle.
+  ///
+  /// In id, this message translates to:
+  /// **'Terima pengingat saat waktunya minum obat.'**
+  String get prefEnabledSubtitle;
+
+  /// No description provided for @prefSound.
+  ///
+  /// In id, this message translates to:
+  /// **'Suara'**
+  String get prefSound;
+
+  /// No description provided for @prefSoundNote.
+  ///
+  /// In id, this message translates to:
+  /// **'Berlaku untuk notifikasi saat aplikasi terbuka. Di Android 8 ke atas, suara notifikasi saat aplikasi tertutup mengikuti pengaturan sistem.'**
+  String get prefSoundNote;
+
+  /// No description provided for @prefReminderBefore.
+  ///
+  /// In id, this message translates to:
+  /// **'Pengingat lebih awal'**
+  String get prefReminderBefore;
+
+  /// No description provided for @prefReminderOnTime.
+  ///
+  /// In id, this message translates to:
+  /// **'Tepat waktu saja'**
+  String get prefReminderOnTime;
+
+  /// No description provided for @prefReminderMinutes.
+  ///
+  /// In id, this message translates to:
+  /// **'{minutes} menit sebelumnya'**
+  String prefReminderMinutes(int minutes);
+
+  /// No description provided for @prefReminderCustom.
+  ///
+  /// In id, this message translates to:
+  /// **'Menit sebelumnya (0 sampai 1440)'**
+  String get prefReminderCustom;
+
+  /// No description provided for @prefReminderApply.
+  ///
+  /// In id, this message translates to:
+  /// **'Terapkan'**
+  String get prefReminderApply;
+
+  /// No description provided for @prefReminderInvalid.
+  ///
+  /// In id, this message translates to:
+  /// **'Isi dengan angka bulat 0 sampai 1440.'**
+  String get prefReminderInvalid;
+
+  /// No description provided for @permissionTitle.
+  ///
+  /// In id, this message translates to:
+  /// **'Izin notifikasi'**
+  String get permissionTitle;
+
+  /// No description provided for @permissionGranted.
+  ///
+  /// In id, this message translates to:
+  /// **'Izin notifikasi sudah diberikan.'**
+  String get permissionGranted;
+
+  /// No description provided for @permissionNotDetermined.
+  ///
+  /// In id, this message translates to:
+  /// **'Izin notifikasi belum diberikan.'**
+  String get permissionNotDetermined;
+
+  /// No description provided for @permissionDenied.
+  ///
+  /// In id, this message translates to:
+  /// **'Izin notifikasi ditolak. Aktifkan lewat Pengaturan > Aplikasi > Interval > Notifikasi.'**
+  String get permissionDenied;
+
+  /// No description provided for @permissionUnavailable.
+  ///
+  /// In id, this message translates to:
+  /// **'Notifikasi tidak tersedia di build ini (Firebase belum dikonfigurasi).'**
+  String get permissionUnavailable;
+
+  /// No description provided for @permissionEnable.
+  ///
+  /// In id, this message translates to:
+  /// **'Aktifkan notifikasi'**
+  String get permissionEnable;
+
+  /// No description provided for @homePermissionTitle.
+  ///
+  /// In id, this message translates to:
+  /// **'Aktifkan notifikasi'**
+  String get homePermissionTitle;
+
+  /// No description provided for @homePermissionBody.
+  ///
+  /// In id, this message translates to:
+  /// **'Izinkan notifikasi agar Anda diingatkan tepat waktu saat waktunya minum obat.'**
+  String get homePermissionBody;
+
+  /// No description provided for @notificationTypeReminder.
+  ///
+  /// In id, this message translates to:
+  /// **'Waktunya minum obat'**
+  String get notificationTypeReminder;
+
+  /// No description provided for @notificationTypePre.
+  ///
+  /// In id, this message translates to:
+  /// **'Sebentar lagi waktunya minum obat'**
+  String get notificationTypePre;
+
+  /// No description provided for @notificationTypeMissed.
+  ///
+  /// In id, this message translates to:
+  /// **'Dosis terlewat'**
+  String get notificationTypeMissed;
+
+  /// No description provided for @notificationTypeUnknown.
+  ///
+  /// In id, this message translates to:
+  /// **'Notifikasi'**
+  String get notificationTypeUnknown;
+
+  /// No description provided for @deliveryQueued.
+  ///
+  /// In id, this message translates to:
+  /// **'Antre'**
+  String get deliveryQueued;
+
+  /// No description provided for @deliverySent.
+  ///
+  /// In id, this message translates to:
+  /// **'Terkirim'**
+  String get deliverySent;
+
+  /// No description provided for @deliveryFailed.
+  ///
+  /// In id, this message translates to:
+  /// **'Gagal'**
+  String get deliveryFailed;
 }
 
 class _AppLocalizationsDelegate

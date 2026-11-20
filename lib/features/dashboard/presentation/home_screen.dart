@@ -14,6 +14,7 @@ import 'package:interval_app/core/network/failure_message.dart';
 import 'package:interval_app/features/dashboard/presentation/dashboard_controller.dart';
 import 'package:interval_app/features/dashboard/presentation/dashboard_summary_card.dart';
 import 'package:interval_app/features/dashboard/presentation/today_doses_section.dart';
+import 'package:interval_app/features/notification/presentation/notification_permission_card.dart';
 
 class HomeScreen extends ConsumerWidget {
   const HomeScreen({super.key});
@@ -52,6 +53,7 @@ class HomeScreen extends ConsumerWidget {
           padding: const EdgeInsets.all(24),
           children: [
             const TimezoneMismatchBanner(),
+            const NotificationPermissionCard(),
             if (user != null) ...[
               Text(
                 l10n.homeGreeting(user.fullName),

@@ -10,10 +10,13 @@ import 'package:interval_app/core/time/device_timezone.dart';
 import 'package:interval_app/features/auth/data/auth_repository.dart';
 import 'package:interval_app/features/auth/domain/user_profile.dart';
 import 'package:interval_app/features/dashboard/data/dashboard_repository.dart';
+import 'package:interval_app/features/notification/application/device_registration.dart';
+import 'package:interval_app/features/notification/application/push_messaging.dart';
 import 'package:interval_app/features/schedule/data/schedule_repository.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:mocktail/mocktail.dart';
 import 'package:interval_app/core/time/timer_factory.dart';
+import 'fake_push.dart';
 import 'fake_timers.dart';
 import 'fake_repositories.dart';
 import 'in_memory_token_storage.dart';
@@ -33,6 +36,8 @@ Future<void> pumpAuthenticatedApp(
     WidgetTester tester, {
       DashboardRepository? dashboardRepository,
       ScheduleRepository? scheduleRepository,
+      PushMessaging? push,
+      DeviceRegistration? deviceRegistration,
       FakeTimers? timers,
       DateTime Function()? clock,
       List<Override> overrides = const [],
@@ -66,6 +71,10 @@ Future<void> pumpAuthenticatedApp(
         ),
         scheduleRepositoryProvider.overrideWithValue(
           scheduleRepository ?? EmptyScheduleRepository(),
+        ),
+        pushMessagingProvider.overrideWithValue(push ?? FakePushMessaging()),
+        deviceRegistrationProvider.overrideWithValue(
+          deviceRegistration ?? FakeDeviceRegistration(),
         ),
         // Timer tengah malam tidak boleh berjalan sungguhan di test.
         timerFactoryProvider.overrideWithValue((timers ?? FakeTimers()).call),

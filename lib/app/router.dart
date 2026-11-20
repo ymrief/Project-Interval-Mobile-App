@@ -18,6 +18,8 @@ import 'package:interval_app/features/schedule/presentation/schedule_form_screen
 import 'package:interval_app/features/tracking/presentation/adherence_screen.dart';
 import 'package:interval_app/features/tracking/presentation/history_screen.dart';
 import 'package:interval_app/features/tracking/presentation/log_detail_screen.dart';
+import 'package:interval_app/features/notification/presentation/notification_history_screen.dart';
+import 'package:interval_app/features/notification/presentation/notification_settings_screen.dart';
 
 /// Aturan arah berdasarkan sesi. Fungsi murni agar mudah diuji.
 /// Mengembalikan null bila posisi sekarang sudah benar.
@@ -98,6 +100,14 @@ final routerProvider = Provider<GoRouter>((ref) {
         builder: (_, state) => LogDetailScreen(id: state.pathParameters['id']!),
       ),
       GoRoute(path: AppRoutes.adherence, builder: (_, _) => const AdherenceScreen()),
+      GoRoute(
+        path: AppRoutes.notificationSettings,
+        builder: (_, _) => const NotificationSettingsScreen(),
+      ),
+      GoRoute(
+        path: AppRoutes.notificationHistory,
+        builder: (_, _) => const NotificationHistoryScreen(),
+      ),
     ],
   );
   ref.onDispose(router.dispose);

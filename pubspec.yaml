@@ -8,8 +8,11 @@ environment:
 
 dependencies:
   dio: ^5.11.1
+  firebase_core: ^5.2.0
+  firebase_messaging: ^17.1.0
   flutter:
     sdk: flutter
+  flutter_local_notifications: ^23.0.3
   flutter_localizations:
     sdk: flutter
   flutter_riverpod: ^3.5.0
@@ -31,6 +34,7 @@ dev_dependencies:
   json_serializable: ^6.15.2
   mocktail: ^1.0.5
 
+  fake_async: any
 flutter:
   uses-material-design: true
   generate: true

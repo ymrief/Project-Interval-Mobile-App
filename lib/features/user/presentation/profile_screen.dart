@@ -219,6 +219,14 @@ class _ProfileScreenState extends ConsumerState<ProfileScreen> {
           const SizedBox(height: 16),
           const Divider(),
           ListTile(
+            key: const Key('profile_notifications'),
+            contentPadding: EdgeInsets.zero,
+            leading: const Icon(Icons.notifications_outlined),
+            title: Text(l10n.profileNotifications),
+            trailing: const Icon(Icons.chevron_right),
+            onTap: () => context.push(AppRoutes.notificationSettings),
+          ),
+          ListTile(
             key: const Key('profile_change_password'),
             contentPadding: EdgeInsets.zero,
             leading: const Icon(Icons.lock_outline),

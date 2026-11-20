@@ -29,4 +29,7 @@ abstract final class AppRoutes {
   static const adherence = '/adherence';
 
   static String logDetail(String id) => '/history/$id';
+
+  static const notificationSettings = '/notifications/settings';
+  static const notificationHistory = '/notifications';
 }
