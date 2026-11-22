@@ -319,5 +319,10 @@
   "notificationTypeUnknown": "Notifikasi",
   "deliveryQueued": "Antre",
   "deliverySent": "Terkirim",
-  "deliveryFailed": "Gagal"
+  "deliveryFailed": "Gagal",
+
+  "commonClose": "Tutup",
+  "offlineBanner": "Tidak dapat terhubung ke server. Data yang tampil mungkin belum terbaru.",
+  "todayStaleNotice": "Menampilkan data tersimpan (terakhir diperbarui {time}).",
+  "@todayStaleNotice": { "placeholders": { "time": { "type": "String" } } }
 }

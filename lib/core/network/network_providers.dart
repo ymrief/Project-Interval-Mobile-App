@@ -3,6 +3,8 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:interval_app/core/config/env.dart';
 import 'package:interval_app/core/network/api_client.dart';
 import 'package:interval_app/core/network/auth_interceptor.dart';
+import 'package:interval_app/core/network/connectivity_interceptor.dart';
+import 'package:interval_app/core/network/network_status.dart';
 import 'package:interval_app/core/network/session_expired_signal.dart';
 import 'package:interval_app/core/network/token_refresher.dart';
 import 'package:interval_app/core/storage/token_storage.dart';
@@ -30,13 +32,22 @@ final tokenRefresherProvider = Provider<TokenRefresher>((ref) {
 
 final dioProvider = Provider<Dio>((ref) {
   final dio = Dio(_baseOptions(ref.watch(envProvider)));
-  dio.interceptors.add(
-    AuthInterceptor(
-      dio: dio,
-      store: ref.watch(authTokenStoreProvider),
-      refresher: ref.watch(tokenRefresherProvider),
-    ),
-  );
+  dio.interceptors
+  // Pertama, agar melihat hasil akhir setiap request (termasuk yang diulang
+  // oleh AuthInterceptor setelah refresh).
+    ..add(
+      ConnectivityInterceptor(
+            ({required online}) =>
+            ref.read(networkOnlineProvider.notifier).report(online: online),
+      ),
+    )
+    ..add(
+      AuthInterceptor(
+        dio: dio,
+        store: ref.watch(authTokenStoreProvider),
+        refresher: ref.watch(tokenRefresherProvider),
+      ),
+    );
   ref.onDispose(dio.close);
   return dio;
 });

@@ -895,4 +895,16 @@ class AppLocalizationsId extends AppLocalizations {
 
   @override
   String get deliveryFailed => 'Gagal';
+
+  @override
+  String get commonClose => 'Tutup';
+
+  @override
+  String get offlineBanner =>
+      'Tidak dapat terhubung ke server. Data yang tampil mungkin belum terbaru.';
+
+  @override
+  String todayStaleNotice(String time) {
+    return 'Menampilkan data tersimpan (terakhir diperbarui $time).';
+  }
 }

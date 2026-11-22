@@ -25,3 +25,16 @@ String failureMessage(AppLocalizations l10n, Object error) {
     UnknownFailure() => l10n.failureUnknown,
   };
 }
+
+/// Apakah mengulang permintaan yang sama masuk akal. `404`, `401`, `403`, `409`,
+/// `422`, dan `400` tidak akan berubah hasilnya dengan mengulang: tombol "Coba
+/// lagi" untuk kasus itu hanya membingungkan.
+bool isRetryable(Object error) => switch (error) {
+  NetworkFailure() ||
+  ServerFailure() ||
+  RateLimitedFailure() ||
+  UnknownFailure() =>
+  true,
+  ApiFailure() => false,
+  _ => true,
+};

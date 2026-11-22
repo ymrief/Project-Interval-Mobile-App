@@ -2,8 +2,9 @@ import 'package:interval_app/core/network/failure_message.dart';
 import 'package:interval_app/l10n/app_localizations.dart';
 import 'package:material_ui/material_ui.dart';
 
-/// Menampilkan error apa pun (biasanya [ApiFailure]) dengan pesan Indonesia
-/// dan tombol coba lagi bila [onRetry] diberikan.
+/// Menampilkan error apa pun (biasanya [ApiFailure]) dengan pesan Indonesia.
+/// Tombol coba lagi hanya muncul bila [onRetry] diberikan DAN mengulang masuk
+/// akal untuk jenis kegagalan itu (lihat [isRetryable]).
 class ErrorView extends StatelessWidget {
   const ErrorView({super.key, required this.error, this.onRetry});
 
@@ -14,6 +15,8 @@ class ErrorView extends StatelessWidget {
   Widget build(BuildContext context) {
     final l10n = AppLocalizations.of(context);
     final theme = Theme.of(context);
+    final retry = onRetry;
+
     return Center(
       child: Padding(
         padding: const EdgeInsets.all(24),
@@ -22,15 +25,18 @@ class ErrorView extends StatelessWidget {
           children: [
             Icon(Icons.error_outline, size: 48, color: theme.colorScheme.error),
             const SizedBox(height: 16),
-            Text(
-              failureMessage(l10n, error),
-              textAlign: TextAlign.center,
-              style: theme.textTheme.bodyLarge,
+            Semantics(
+              liveRegion: true,
+              child: Text(
+                failureMessage(l10n, error),
+                textAlign: TextAlign.center,
+                style: theme.textTheme.bodyLarge,
+              ),
             ),
-            if (onRetry != null) ...[
+            if (retry != null && isRetryable(error)) ...[
               const SizedBox(height: 16),
               FilledButton.tonal(
-                onPressed: onRetry,
+                onPressed: retry,
                 child: Text(l10n.commonRetry),
               ),
             ],

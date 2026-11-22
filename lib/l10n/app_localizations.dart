@@ -1707,6 +1707,24 @@ abstract class AppLocalizations {
   /// In id, this message translates to:
   /// **'Gagal'**
   String get deliveryFailed;
+
+  /// No description provided for @commonClose.
+  ///
+  /// In id, this message translates to:
+  /// **'Tutup'**
+  String get commonClose;
+
+  /// No description provided for @offlineBanner.
+  ///
+  /// In id, this message translates to:
+  /// **'Tidak dapat terhubung ke server. Data yang tampil mungkin belum terbaru.'**
+  String get offlineBanner;
+
+  /// No description provided for @todayStaleNotice.
+  ///
+  /// In id, this message translates to:
+  /// **'Menampilkan data tersimpan (terakhir diperbarui {time}).'**
+  String todayStaleNotice(String time);
 }
 
 class _AppLocalizationsDelegate
