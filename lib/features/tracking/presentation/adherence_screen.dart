@@ -1,3 +1,5 @@
+import 'dart:math' as math;
+
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:interval_app/core/time/time_utils.dart';
 import 'package:interval_app/core/widgets/error_view.dart';
@@ -283,7 +285,9 @@ class _TrendChart extends StatelessWidget {
       children: [
         SizedBox(
           key: const Key('trend_chart'),
-          height: _barHeight + 44,
+          // Label di atas dan di bawah batang ikut membesar mengikuti skala teks;
+          // tinggi tetap akan meluap pada skala 2x.
+          height: _barHeight + 44 * math.max(1.0, MediaQuery.textScalerOf(context).scale(1)),
           child: Row(
             crossAxisAlignment: CrossAxisAlignment.end,
             children: [

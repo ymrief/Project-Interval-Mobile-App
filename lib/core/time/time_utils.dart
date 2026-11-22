@@ -101,3 +101,11 @@ Duration untilNextLocalMidnight(String timeZoneName, {required DateTime nowUtc})
 
 /// Contoh: `12 Nov`.
 String formatDayMonthId(DateTime date) => DateFormat('d MMM', 'id').format(date);
+
+/// Lama waktu sampai awal menit berikutnya. Dipakai agar jam di layar hanya
+/// "bangun" sekali per menit (bukan beberapa kali), menghemat baterai.
+Duration untilNextMinute(DateTime now) {
+  final utc = now.toUtc();
+  final next = DateTime.utc(utc.year, utc.month, utc.day, utc.hour, utc.minute + 1);
+  return next.difference(utc);
+}

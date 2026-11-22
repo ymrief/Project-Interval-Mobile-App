@@ -3,6 +3,7 @@ import 'dart:async';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:interval_app/core/time/clock.dart';
 import 'package:interval_app/core/time/time_utils.dart';
+import 'package:interval_app/core/time/timer_factory.dart';
 import 'package:interval_app/l10n/app_localizations.dart';
 import 'package:material_ui/material_ui.dart';
 
@@ -23,8 +24,18 @@ class _ProfileClockState extends ConsumerState<ProfileClock> {
   @override
   void initState() {
     super.initState();
-    _timer = Timer.periodic(const Duration(seconds: 20), (_) {
-      if (mounted) setState(() {});
+    _schedule();
+  }
+
+  /// Satu pembangunan ulang per menit, tepat setelah pergantian menit. Jam hanya
+  /// menampilkan menit, jadi detak yang lebih sering hanya memboroskan baterai.
+  void _schedule() {
+    final wait = untilNextMinute(ref.read(clockProvider)()) +
+        const Duration(milliseconds: 500);
+    _timer = ref.read(timerFactoryProvider)(wait, () {
+      if (!mounted) return;
+      setState(() {});
+      _schedule();
     });
   }
 

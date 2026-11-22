@@ -17,7 +17,7 @@ class FlutterLocalNotifier implements LocalNotifier {
   Future<void> init() async {
     await _plugin.initialize(
       settings: const InitializationSettings(
-        android: AndroidInitializationSettings('@mipmap/ic_launcher'),
+        android: AndroidInitializationSettings('ic_stat_notification'),
       ),
       // Hanya berjalan saat aplikasi hidup; start dari notifikasi lewat launchPayload().
       onDidReceiveNotificationResponse: (response) {
