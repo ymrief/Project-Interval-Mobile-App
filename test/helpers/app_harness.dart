@@ -20,6 +20,8 @@ import 'fake_push.dart';
 import 'fake_timers.dart';
 import 'fake_repositories.dart';
 import 'in_memory_token_storage.dart';
+import 'package:interval_app/features/dashboard/data/dashboard_cache.dart';
+import 'in_memory_dashboard_cache.dart';
 
 class MockAuthRepository extends Mock implements AuthRepository {}
 
@@ -39,6 +41,7 @@ Future<void> pumpAuthenticatedApp(
       PushMessaging? push,
       DeviceRegistration? deviceRegistration,
       FakeTimers? timers,
+      DashboardCache? dashboardCache,
       DateTime Function()? clock,
       List<Override> overrides = const [],
     }) async {
@@ -64,23 +67,32 @@ Future<void> pumpAuthenticatedApp(
             ),
           ),
         ),
+        // 1. Repository / Domain layer (auth wajib, sisanya fallback netral).
         authRepositoryProvider.overrideWithValue(authRepo),
-        // Bawaan netral, tapi bisa diganti lewat parameter di atas.
         dashboardRepositoryProvider.overrideWithValue(
           dashboardRepository ?? EmptyDashboardRepository(),
         ),
         scheduleRepositoryProvider.overrideWithValue(
           scheduleRepository ?? EmptyScheduleRepository(),
         ),
+
+        // 2. Platform & push messaging.
         pushMessagingProvider.overrideWithValue(push ?? FakePushMessaging()),
         deviceRegistrationProvider.overrideWithValue(
           deviceRegistration ?? FakeDeviceRegistration(),
         ),
-        // Timer tengah malam tidak boleh berjalan sungguhan di test.
-        timerFactoryProvider.overrideWithValue((timers ?? FakeTimers()).call),
+
+        // 3. Cache / storage (tetap di memori agar tidak menyentuh storage asli).
+        dashboardCacheProvider.overrideWithValue(
+          dashboardCache ?? InMemoryDashboardCache(),
+        ),
+
+        // 4. Waktu, zona waktu, dan timer (deterministik untuk test).
         // 12 Nov 2026 13:00 UTC = 20:00 di Jakarta.
         clockProvider.overrideWithValue(() => DateTime.utc(2026, 11, 12, 13)),
         deviceTimezoneReaderProvider.overrideWithValue(() async => 'Asia/Jakarta'),
+        // Timer tengah malam tidak boleh berjalan sungguhan di test.
+        timerFactoryProvider.overrideWithValue((timers ?? FakeTimers()).call),
         ...overrides,
       ],
       child: const IntervalApp(),

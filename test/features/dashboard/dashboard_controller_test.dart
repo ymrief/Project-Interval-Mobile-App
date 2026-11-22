@@ -8,6 +8,7 @@ import 'package:interval_app/core/time/clock.dart';
 import 'package:interval_app/core/time/time_utils.dart';
 import 'package:interval_app/core/time/timer_factory.dart';
 import 'package:interval_app/features/auth/presentation/current_user.dart';
+import 'package:interval_app/features/dashboard/data/dashboard_cache.dart';
 import 'package:interval_app/features/dashboard/data/dashboard_repository.dart';
 import 'package:interval_app/features/dashboard/domain/today_dose.dart';
 import 'package:interval_app/features/dashboard/presentation/dashboard_controller.dart';
@@ -18,6 +19,7 @@ import 'package:mocktail/mocktail.dart';
 
 import '../../helpers/dashboard_fixtures.dart';
 import '../../helpers/fake_timers.dart';
+import '../../helpers/in_memory_dashboard_cache.dart';
 
 class _MockDashboardRepository extends Mock implements DashboardRepository {}
 
@@ -52,10 +54,20 @@ void main() {
     final c = ProviderContainer(
       retry: (_, _) => null,
       overrides: [
+        // 1. Repository.
         dashboardRepositoryProvider.overrideWithValue(dashboard),
         trackingRepositoryProvider.overrideWithValue(tracking),
+
+        // 2. Session & context pengguna.
         currentUserIdProvider.overrideWithValue(userId),
-        currentTimezoneProvider.overrideWithValue(userId == null ? null : 'Asia/Jakarta'),
+        currentTimezoneProvider.overrideWithValue(
+          userId == null ? null : 'Asia/Jakarta',
+        ),
+
+        // 3. Cache / storage.
+        dashboardCacheProvider.overrideWithValue(InMemoryDashboardCache()),
+
+        // 4. Waktu & timer deterministik.
         clockProvider.overrideWithValue(() => now),
         timerFactoryProvider.overrideWithValue(timers.call),
       ],

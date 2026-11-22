@@ -58,4 +58,14 @@ class DashboardSummary {
       weeklyAdherencePercentage: weeklyAdherencePercentage,
     );
   }
+
+  Map<String, Object?> toJson() => {
+    'activeMedicationCount': activeMedicationCount,
+    'todayScheduledCount': todayScheduledCount,
+    'todayTakenCount': todayTakenCount,
+    'todaySkippedCount': todaySkippedCount,
+    'todayPendingCount': todayPendingCount,
+    'todayMissedCount': todayMissedCount,
+    'weeklyAdherencePercentage': weeklyAdherencePercentage,
+  };
 }

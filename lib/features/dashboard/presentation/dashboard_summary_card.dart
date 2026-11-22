@@ -24,10 +24,16 @@ class DashboardSummaryCard extends ConsumerWidget {
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
-            Text(l10n.summaryTitle, style: theme.textTheme.titleMedium),
+            Semantics(
+              header: true,
+              child: Text(l10n.summaryTitle, style: theme.textTheme.titleMedium),
+            ),
             if (scheduled > 0) ...[
               const SizedBox(height: 12),
-              LinearProgressIndicator(value: summary.todayTakenCount / scheduled),
+              LinearProgressIndicator(
+                value: summary.todayTakenCount / scheduled,
+                semanticsLabel: l10n.summaryProgress(summary.todayTakenCount, scheduled),
+              ),
               const SizedBox(height: 4),
               Text(
                 l10n.summaryProgress(summary.todayTakenCount, scheduled),

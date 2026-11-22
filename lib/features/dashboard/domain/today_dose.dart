@@ -61,4 +61,19 @@ class TodayDose {
     actionAt: actionAt,
     instructions: instructions,
   );
+
+  /// Bentuk yang sama dengan JSON API, sehingga [TodayDose.fromJson] bisa
+  /// membacanya kembali dari cache.
+  Map<String, Object?> toJson() => {
+    'logId': logId,
+    'medicationId': medicationId,
+    'medicationName': medicationName,
+    'dosage': dosage,
+    'doseQuantity': doseQuantity,
+    'doseUnit': doseUnit.apiValue,
+    'scheduledAt': scheduledAt.toUtc().toIso8601String(),
+    'status': status.apiValue,
+    'actionAt': actionAt?.toUtc().toIso8601String(),
+    'instructions': instructions,
+  };
 }

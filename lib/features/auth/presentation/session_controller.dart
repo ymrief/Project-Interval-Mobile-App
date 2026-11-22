@@ -8,6 +8,7 @@ import 'package:interval_app/features/auth/data/auth_repository.dart';
 import 'package:interval_app/features/auth/domain/session_state.dart';
 import 'package:interval_app/features/auth/domain/user_profile.dart';
 import 'package:interval_app/features/notification/application/device_registration.dart';
+import 'package:interval_app/features/dashboard/data/dashboard_cache.dart';
 
 enum RegisterOutcome {
   /// Akun dibuat dan sudah masuk.
@@ -85,6 +86,7 @@ class SessionController extends Notifier<SessionState> {
     // Sebelum token dihapus: DELETE /api/devices butuh Bearer.
     await _unregisterDevice();
     await _repo.logout();
+    await _clearLocalData();
     if (ref.mounted) state = const SessionUnauthenticated();
   }
 
@@ -100,6 +102,7 @@ class SessionController extends Notifier<SessionState> {
       rethrow;
     }
     await _store.clear();
+    await _clearLocalData();
     if (ref.mounted) state = const SessionUnauthenticated();
   }
 
@@ -124,6 +127,15 @@ class SessionController extends Notifier<SessionState> {
     }
   }
 
+  /// Menghapus data yang disimpan di perangkat. Best effort.
+  Future<void> _clearLocalData() async {
+    try {
+      await ref.read(dashboardCacheProvider).clear();
+    } on Object {
+      // diabaikan
+    }
+  }
+
   /// Memperbarui profil di memori setelah PATCH berhasil.
   void updateUser(UserProfile user) {
     if (state is SessionAuthenticated) state = SessionAuthenticated(user);
@@ -132,6 +144,8 @@ class SessionController extends Notifier<SessionState> {
   /// Dipanggil saat lapisan jaringan menyatakan sesi berakhir.
   void expire() {
     if (state is SessionUnauthenticated) return;
+    // Data kesehatan di cache tidak boleh tertinggal setelah sesi berakhir.
+    unawaited(_clearLocalData());
     state = const SessionUnauthenticated(expired: true);
   }
 }

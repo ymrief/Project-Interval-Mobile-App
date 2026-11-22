@@ -52,11 +52,41 @@ class TodayDosesSection extends ConsumerWidget {
       );
     }
 
+    // Data dari cache, atau muat ulang terakhir gagal: jujur soal kapan datanya.
+    final updatedAt = state.updatedAt;
+    final staleNotice = (state.stale && updatedAt != null && timezone != null)
+        ? Padding(
+      padding: const EdgeInsets.only(bottom: 8),
+      child: Row(
+        key: const Key('dashboard_stale_notice'),
+        children: [
+          const Icon(Icons.cloud_off_outlined, size: 18),
+          const SizedBox(width: 8),
+          Expanded(
+            child: Text(
+              l10n.todayStaleNotice(formatTimeId(inZone(updatedAt, timezone))),
+              style: theme.textTheme.bodySmall,
+            ),
+          ),
+          TextButton(
+            key: const Key('dashboard_stale_retry'),
+            onPressed: () => ref.read(dashboardProvider.notifier).refresh(),
+            child: Text(l10n.commonRetry),
+          ),
+        ],
+      ),
+    )
+        : const SizedBox.shrink();
+
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
-        Text(l10n.todayDosesTitle, style: theme.textTheme.titleMedium),
+        Semantics(
+          header: true,
+          child: Text(l10n.todayDosesTitle, style: theme.textTheme.titleMedium),
+        ),
         const SizedBox(height: 8),
+        staleNotice,
         body,
       ],
     );

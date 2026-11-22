@@ -7,6 +7,7 @@ import 'package:interval_app/core/time/clock.dart';
 import 'package:interval_app/core/time/time_utils.dart';
 import 'package:interval_app/core/time/timer_factory.dart';
 import 'package:interval_app/features/auth/presentation/current_user.dart';
+import 'package:interval_app/features/dashboard/data/dashboard_cache.dart';
 import 'package:interval_app/features/dashboard/data/dashboard_repository.dart';
 import 'package:interval_app/features/dashboard/domain/dashboard_summary.dart';
 import 'package:interval_app/features/dashboard/domain/today_dose.dart';
@@ -22,6 +23,8 @@ class DashboardState {
     this.busy = const {},
     this.date,
     this.requestId = 0,
+    this.stale = false,
+    this.updatedAt,
   });
 
   /// Null = belum pernah termuat (atau hari baru sedang dimuat).
@@ -31,8 +34,8 @@ class DashboardState {
   /// Memuat TANPA data untuk ditampilkan (awal, atau hari berganti).
   final bool loading;
 
-  /// Gagal memuat tanpa data untuk ditampilkan. Kegagalan muat ulang di latar
-  /// tidak dicatat di sini: data lama tetap tampil.
+  /// Gagal memuat tanpa data untuk ditampilkan. Kegagalan muat ulang saat sudah
+  /// ada data tidak dicatat di sini: data lama tetap tampil dan [stale] menyala.
   final ApiFailure? error;
 
   /// Id log yang sedang diubah; tombolnya dinonaktifkan.
@@ -43,6 +46,13 @@ class DashboardState {
 
   /// Penanda permintaan terbaru; respons dari permintaan usang diabaikan.
   final int requestId;
+
+  /// Data yang tampil BELUM dikonfirmasi pemuatan terakhir: berasal dari cache,
+  /// atau muat ulang terakhir gagal. Layar menampilkan penanda dan waktunya.
+  final bool stale;
+
+  /// Kapan data ini terakhir dikonfirmasi server (atau waktu cache disimpan).
+  final DateTime? updatedAt;
 
   bool get hasData => doses != null && summary != null;
 
@@ -55,6 +65,8 @@ class DashboardState {
     Set<String>? busy,
     String? date,
     int? requestId,
+    bool? stale,
+    DateTime? updatedAt,
   }) =>
       DashboardState(
         doses: doses ?? this.doses,
@@ -64,6 +76,8 @@ class DashboardState {
         busy: busy ?? this.busy,
         date: date ?? this.date,
         requestId: requestId ?? this.requestId,
+        stale: stale ?? this.stale,
+        updatedAt: updatedAt ?? this.updatedAt,
       );
 }
 
@@ -71,7 +85,8 @@ class DashboardState {
 ///
 /// Dimuat ulang saat: aplikasi kembali ke foreground, tengah malam lokal
 /// (zona profil), pengguna atau zona waktu profil berganti, dan setelah jadwal
-/// atau obat berubah (lewat [refresh]).
+/// atau obat berubah (lewat [refresh]). Salinan terakhir disimpan di cache lokal
+/// sehingga data tetap terlihat saat jaringan tidak ada.
 class DashboardController extends Notifier<DashboardState> {
   // static: tetap unik walau instance Notifier dibuat ulang saat provider dibangun ulang.
   static int _requestCounter = 0;
@@ -134,6 +149,24 @@ class DashboardController extends Notifier<DashboardState> {
     state = silent
         ? state.copyWith(requestId: id)
         : DashboardState(loading: true, requestId: id);
+
+    // Pemuatan dari awal: tampilkan salinan terakhir lebih dulu (bila untuk
+    // pengguna dan hari yang sama), baru konfirmasi ke server.
+    if (!silent) {
+      final cached = await _readCache(date);
+      if (!ref.mounted || state.requestId != id) return null;
+      if (cached != null) {
+        state = state.copyWith(
+          doses: cached.doses,
+          summary: cached.summary,
+          loading: false,
+          date: date,
+          stale: true,
+          updatedAt: cached.savedAt,
+        );
+      }
+    }
+
     try {
       final results = await Future.wait<Object>([
         _dashboard.today(),
@@ -146,13 +179,60 @@ class DashboardController extends Notifier<DashboardState> {
         loading: false,
         clearError: true,
         date: date,
+        stale: false,
+        updatedAt: ref.read(clockProvider)().toUtc(),
       );
+      unawaited(_persist());
       return null;
     } on ApiFailure catch (failure) {
       if (!ref.mounted || state.requestId != id) return null;
-      if (silent) return failure; // data lama tetap tampil
-      state = state.copyWith(loading: false, error: failure);
+      if (state.hasData) {
+        // Ada data untuk ditampilkan (cache atau muat sebelumnya): jangan ganti
+        // dengan layar error; tandai basi saja.
+        state = state.copyWith(loading: false, stale: true);
+      } else {
+        state = state.copyWith(loading: false, error: failure);
+      }
       return failure;
+    }
+  }
+
+  Future<CachedDashboard?> _readCache(String date) async {
+    final userId = ref.read(currentUserIdProvider);
+    if (userId == null) return null;
+    try {
+      final cached = await ref.read(dashboardCacheProvider).read();
+      if (cached != null && cached.isValidFor(userId: userId, date: date)) {
+        return cached;
+      }
+    } on Object {
+      // Cache tidak terbaca = tidak ada cache.
+    }
+    return null;
+  }
+
+  /// Menyimpan keadaan yang SUDAH dikonfirmasi server. Perubahan optimistik yang
+  /// belum dikonfirmasi tidak pernah disimpan: bila aplikasi tertutup di tengah
+  /// permintaan, cache tidak boleh menyimpan status yang mungkin ditolak.
+  Future<void> _persist() async {
+    final userId = ref.read(currentUserIdProvider);
+    final doses = state.doses;
+    final summary = state.summary;
+    final date = state.date;
+    if (userId == null || doses == null || summary == null || date == null) return;
+    if (state.busy.isNotEmpty) return;
+    try {
+      await ref.read(dashboardCacheProvider).write(
+        CachedDashboard(
+          userId: userId,
+          date: date,
+          savedAt: ref.read(clockProvider)().toUtc(),
+          doses: doses,
+          summary: summary,
+        ),
+      );
+    } on Object {
+      // Best effort.
     }
   }
 
@@ -188,6 +268,7 @@ class DashboardController extends Notifier<DashboardState> {
       final log = await ref.read(trackingRepositoryProvider).setStatus(dose.logId, target);
       if (!ref.mounted) return null;
       _applyLocal(dose.logId, log.status, actionAt: log.actionAt, busy: false);
+      unawaited(_persist());
       unawaited(_reloadSummary()); // adherence mingguan hanya diketahui server
       return null;
     } on ApiFailure catch (failure) {
@@ -237,6 +318,7 @@ class DashboardController extends Notifier<DashboardState> {
       // Muat penuh yang lebih baru sudah menggantikan ringkasan ini.
       if (!ref.mounted || state.requestId != id) return;
       state = state.copyWith(summary: summary);
+      unawaited(_persist());
     } on ApiFailure {
       // Hitungan optimistik tetap; akan dikoreksi pada muat ulang berikutnya.
     }
