@@ -324,5 +324,6 @@
   "commonClose": "Tutup",
   "offlineBanner": "Tidak dapat terhubung ke server. Data yang tampil mungkin belum terbaru.",
   "todayStaleNotice": "Menampilkan data tersimpan (terakhir diperbarui {time}).",
-  "@todayStaleNotice": { "placeholders": { "time": { "type": "String" } } }
+  "@todayStaleNotice": { "placeholders": { "time": { "type": "String" } } },
+  "summaryNoDoses": "Belum ada dosis dijadwalkan hari ini."
 }

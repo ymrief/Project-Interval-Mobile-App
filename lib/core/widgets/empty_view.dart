@@ -1,3 +1,5 @@
+import 'package:interval_app/app/theme/tokens.dart';
+import 'package:interval_app/core/widgets/icon_badge.dart';
 import 'package:material_ui/material_ui.dart';
 
 class EmptyView extends StatelessWidget {
@@ -19,18 +21,23 @@ class EmptyView extends StatelessWidget {
     final theme = Theme.of(context);
     return Center(
       child: Padding(
-        padding: const EdgeInsets.all(24),
+        padding: const EdgeInsets.all(AppSpacing.xl),
         child: Column(
           mainAxisSize: MainAxisSize.min,
           children: [
-            Icon(icon, size: 48, color: theme.colorScheme.outline),
-            const SizedBox(height: 16),
+            IconBadge(
+              icon: icon,
+              size: 80,
+              background: theme.colorScheme.surfaceContainerHighest,
+              foreground: theme.colorScheme.onSurfaceVariant,
+            ),
+            const SizedBox(height: AppSpacing.lg),
             Text(
               message,
               textAlign: TextAlign.center,
-              style: theme.textTheme.bodyLarge,
+              style: theme.textTheme.bodyLarge?.copyWith(color: theme.colorScheme.onSurfaceVariant),
             ),
-            if (action != null) ...[const SizedBox(height: 16), action!],
+            if (action != null) ...[const SizedBox(height: AppSpacing.lg), action!],
           ],
         ),
       ),

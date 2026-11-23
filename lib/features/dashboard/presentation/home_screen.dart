@@ -15,6 +15,9 @@ import 'package:interval_app/features/dashboard/presentation/dashboard_controlle
 import 'package:interval_app/features/dashboard/presentation/dashboard_summary_card.dart';
 import 'package:interval_app/features/dashboard/presentation/today_doses_section.dart';
 import 'package:interval_app/features/notification/presentation/notification_permission_card.dart';
+import 'package:interval_app/app/theme/tokens.dart';
+import 'package:interval_app/core/widgets/icon_badge.dart';
+import 'package:interval_app/core/widgets/initials.dart';
 
 class HomeScreen extends ConsumerWidget {
   const HomeScreen({super.key});
@@ -50,57 +53,131 @@ class HomeScreen extends ConsumerWidget {
         },
         child: ListView(
           physics: const AlwaysScrollableScrollPhysics(),
-          padding: const EdgeInsets.all(24),
+          padding: const EdgeInsets.fromLTRB(AppSpacing.lg, AppSpacing.sm, AppSpacing.lg, AppSpacing.xxl),
           children: [
             const TimezoneMismatchBanner(),
             const NotificationPermissionCard(),
             if (user != null) ...[
-              Text(
-                l10n.homeGreeting(user.fullName),
-                style: Theme.of(context).textTheme.headlineSmall,
-              ),
-              const SizedBox(height: 8),
-              Text(l10n.homeTimezone(user.timezone)),
+              _GreetingHeader(name: user.fullName, timezone: user.timezone),
+              const SizedBox(height: AppSpacing.lg),
             ],
-            const SizedBox(height: 24),
             const DashboardSummaryCard(),
-            const SizedBox(height: 24),
+            const SizedBox(height: AppSpacing.xl),
             const TodayDosesSection(),
-            const SizedBox(height: 24),
-            Card(
-              child: ListTile(
-                key: const Key('home_medications'),
-                leading: const Icon(Icons.medication_outlined),
-                title: Text(l10n.homeMedications),
-                trailing: const Icon(Icons.chevron_right),
-                onTap: () => context.push(AppRoutes.medications),
-              ),
-            ),
-            const SizedBox(height: 8),
-            Card(
-              child: ListTile(
-                key: const Key('home_history'),
-                leading: const Icon(Icons.history),
-                title: Text(l10n.homeHistory),
-                trailing: const Icon(Icons.chevron_right),
-                onTap: () => context.push(AppRoutes.history),
-              ),
-            ),
-            const SizedBox(height: 8),
-            Card(
-              child: ListTile(
-                key: const Key('home_adherence'),
-                leading: const Icon(Icons.insights_outlined),
-                title: Text(l10n.homeAdherence),
-                trailing: const Icon(Icons.chevron_right),
-                onTap: () => context.push(AppRoutes.adherence),
+            const SizedBox(height: AppSpacing.xl),
+            IntrinsicHeight(
+              child: Row(
+                crossAxisAlignment: CrossAxisAlignment.stretch,
+                children: [
+                  Expanded(
+                    child: _QuickAction(
+                      key: const Key('home_medications'),
+                      icon: Icons.medication_outlined,
+                      label: l10n.homeMedications,
+                      onTap: () => context.push(AppRoutes.medications),
+                    ),
+                  ),
+                  const SizedBox(width: AppSpacing.sm),
+                  Expanded(
+                    child: _QuickAction(
+                      key: const Key('home_history'),
+                      icon: Icons.history,
+                      label: l10n.homeHistory,
+                      onTap: () => context.push(AppRoutes.history),
+                    ),
+                  ),
+                  const SizedBox(width: AppSpacing.sm),
+                  Expanded(
+                    child: _QuickAction(
+                      key: const Key('home_adherence'),
+                      icon: Icons.insights_outlined,
+                      label: l10n.homeAdherence,
+                      onTap: () => context.push(AppRoutes.adherence),
+                    ),
+                  ),
+                ],
               ),
             ),
             if (env.isDev) ...[
-              const SizedBox(height: 32),
+              const SizedBox(height: AppSpacing.xxl),
               const _DevTools(),
             ],
           ],
+        ),
+      ),
+    );
+  }
+}
+
+class _GreetingHeader extends StatelessWidget {
+  const _GreetingHeader({required this.name, required this.timezone});
+
+  final String name;
+  final String timezone;
+
+  @override
+  Widget build(BuildContext context) {
+    final l10n = AppLocalizations.of(context);
+    final theme = Theme.of(context);
+    return Row(
+      children: [
+        CircleAvatar(
+          radius: 26,
+          backgroundColor: theme.colorScheme.primaryContainer,
+          child: ExcludeSemantics(
+            child: Text(
+              initialsOf(name),
+              style: theme.textTheme.titleMedium?.copyWith(color: theme.colorScheme.onPrimaryContainer),
+            ),
+          ),
+        ),
+        const SizedBox(width: 14),
+        Expanded(
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              Text(l10n.homeGreeting(name), style: theme.textTheme.titleLarge, maxLines: 2),
+              Text(
+                l10n.homeTimezone(timezone),
+                style: theme.textTheme.bodySmall?.copyWith(color: theme.colorScheme.onSurfaceVariant),
+              ),
+            ],
+          ),
+        ),
+      ],
+    );
+  }
+}
+
+class _QuickAction extends StatelessWidget {
+  const _QuickAction({super.key, required this.icon, required this.label, required this.onTap});
+
+  final IconData icon;
+  final String label;
+  final VoidCallback onTap;
+
+  @override
+  Widget build(BuildContext context) {
+    return Card(
+      clipBehavior: Clip.antiAlias,
+      child: InkWell(
+        onTap: onTap,
+        child: Padding(
+          padding: const EdgeInsets.symmetric(vertical: AppSpacing.lg, horizontal: AppSpacing.sm),
+          child: Column(
+            mainAxisAlignment: MainAxisAlignment.center,
+            children: [
+              IconBadge(icon: icon),
+              const SizedBox(height: AppSpacing.sm),
+              Text(
+                label,
+                textAlign: TextAlign.center,
+                maxLines: 2,
+                overflow: TextOverflow.ellipsis,
+                style: Theme.of(context).textTheme.labelLarge,
+              ),
+            ],
+          ),
         ),
       ),
     );

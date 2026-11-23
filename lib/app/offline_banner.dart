@@ -3,6 +3,8 @@ import 'package:interval_app/core/network/network_status.dart';
 import 'package:interval_app/features/dashboard/presentation/dashboard_controller.dart';
 import 'package:interval_app/l10n/app_localizations.dart';
 import 'package:material_ui/material_ui.dart';
+import 'package:interval_app/core/config/api_base_url.dart';
+import 'package:interval_app/core/config/env.dart';
 
 /// Kunci ScaffoldMessenger tingkat aplikasi: SnackBar dan banner tampil di
 /// Scaffold mana pun yang sedang aktif, termasuk saat berpindah layar.
@@ -28,7 +30,11 @@ final offlineBannerProvider = Provider<void>((ref) {
       MaterialBanner(
         key: const Key('offline_banner'),
         leading: const Icon(Icons.cloud_off_outlined),
-        content: Text(l10n.offlineBanner),
+        content: Text(
+          ref.read(envProvider).isDev
+              ? '${l10n.offlineBanner}\n${ref.read(apiBaseUrlProvider)}'
+              : l10n.offlineBanner,
+        ),
         actions: [
           TextButton(
             key: const Key('offline_banner_retry'),

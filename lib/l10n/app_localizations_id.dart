@@ -907,4 +907,7 @@ class AppLocalizationsId extends AppLocalizations {
   String todayStaleNotice(String time) {
     return 'Menampilkan data tersimpan (terakhir diperbarui $time).';
   }
+
+  @override
+  String get summaryNoDoses => 'Belum ada dosis dijadwalkan hari ini.';
 }

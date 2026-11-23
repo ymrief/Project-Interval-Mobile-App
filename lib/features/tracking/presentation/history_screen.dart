@@ -18,6 +18,9 @@ import 'package:interval_app/features/tracking/presentation/log_status_label.dar
 import 'package:interval_app/features/tracking/presentation/medication_filter.dart';
 import 'package:interval_app/l10n/app_localizations.dart';
 import 'package:material_ui/material_ui.dart';
+import 'package:interval_app/app/theme/status_colors.dart';
+import 'package:interval_app/app/theme/tokens.dart';
+import 'package:interval_app/features/tracking/presentation/status_chip.dart';
 
 class HistoryScreen extends ConsumerStatefulWidget {
   const HistoryScreen({super.key});
@@ -257,19 +260,49 @@ class _LogTile extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final l10n = AppLocalizations.of(context);
+    final theme = Theme.of(context);
+    final palette = StatusColors.of(context).forStatus(log.status);
     final scheduled = inZone(log.scheduledAt, timezone);
 
     return Card(
-      child: ListTile(
+      clipBehavior: Clip.antiAlias,
+      child: InkWell(
         key: Key('log_${log.id}'),
-        isThreeLine: true,
-        title: Text(log.medicationName),
-        subtitle: Text(
-          '${formatDateShortId(scheduled)} · ${formatTimeId(scheduled)}\n'
-              '${describeDose(l10n, log.doseQuantity, log.doseUnit)}',
-        ),
-        trailing: Chip(label: Text(log.status.label(l10n))),
         onTap: () => context.push(AppRoutes.logDetail(log.id)),
+        child: IntrinsicHeight(
+          child: Row(
+            crossAxisAlignment: CrossAxisAlignment.stretch,
+            children: [
+              Container(width: 6, color: palette.accent),
+              Expanded(
+                child: Padding(
+                  padding: const EdgeInsets.all(AppSpacing.md),
+                  child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [
+                      Row(
+                        children: [
+                          Expanded(
+                            child: Text(log.medicationName, style: theme.textTheme.titleMedium, maxLines: 2),
+                          ),
+                          const Icon(Icons.chevron_right),
+                        ],
+                      ),
+                      const SizedBox(height: 2),
+                      Text(
+                        '${formatDateShortId(scheduled)} · ${formatTimeId(scheduled)}\n'
+                            '${describeDose(l10n, log.doseQuantity, log.doseUnit)}',
+                        style: theme.textTheme.bodyMedium?.copyWith(color: theme.colorScheme.onSurfaceVariant),
+                      ),
+                      const SizedBox(height: AppSpacing.sm),
+                      StatusChip(status: log.status),
+                    ],
+                  ),
+                ),
+              ),
+            ],
+          ),
+        ),
       ),
     );
   }

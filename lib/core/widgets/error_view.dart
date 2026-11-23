@@ -1,4 +1,6 @@
+import 'package:interval_app/app/theme/tokens.dart';
 import 'package:interval_app/core/network/failure_message.dart';
+import 'package:interval_app/core/widgets/icon_badge.dart';
 import 'package:interval_app/l10n/app_localizations.dart';
 import 'package:material_ui/material_ui.dart';
 
@@ -19,12 +21,17 @@ class ErrorView extends StatelessWidget {
 
     return Center(
       child: Padding(
-        padding: const EdgeInsets.all(24),
+        padding: const EdgeInsets.all(AppSpacing.xl),
         child: Column(
           mainAxisSize: MainAxisSize.min,
           children: [
-            Icon(Icons.error_outline, size: 48, color: theme.colorScheme.error),
-            const SizedBox(height: 16),
+            IconBadge(
+              icon: Icons.cloud_off_outlined,
+              size: 80,
+              background: theme.colorScheme.errorContainer,
+              foreground: theme.colorScheme.onErrorContainer,
+            ),
+            const SizedBox(height: AppSpacing.lg),
             Semantics(
               liveRegion: true,
               child: Text(
@@ -34,11 +41,8 @@ class ErrorView extends StatelessWidget {
               ),
             ),
             if (retry != null && isRetryable(error)) ...[
-              const SizedBox(height: 16),
-              FilledButton.tonal(
-                onPressed: retry,
-                child: Text(l10n.commonRetry),
-              ),
+              const SizedBox(height: AppSpacing.lg),
+              FilledButton.tonal(onPressed: retry, child: Text(l10n.commonRetry)),
             ],
           ],
         ),

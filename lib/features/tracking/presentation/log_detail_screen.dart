@@ -14,6 +14,7 @@ import 'package:interval_app/features/tracking/presentation/log_status_messages.
 import 'package:interval_app/features/tracking/presentation/tracking_providers.dart';
 import 'package:interval_app/l10n/app_localizations.dart';
 import 'package:material_ui/material_ui.dart';
+import 'package:interval_app/features/tracking/presentation/status_chip.dart';
 
 class LogDetailScreen extends ConsumerWidget {
   const LogDetailScreen({super.key, required this.id});
@@ -146,10 +147,7 @@ class _LogDetailBodyState extends ConsumerState<_LogDetailBody> {
         const SizedBox(height: 12),
         Align(
           alignment: Alignment.centerLeft,
-          child: Chip(
-            key: const Key('log_status_chip'),
-            label: Text(log.status.label(l10n)),
-          ),
+          child: StatusChip(key: const Key('log_status_chip'), status: log.status),
         ),
         const SizedBox(height: 8),
         Text(

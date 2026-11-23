@@ -1725,6 +1725,12 @@ abstract class AppLocalizations {
   /// In id, this message translates to:
   /// **'Menampilkan data tersimpan (terakhir diperbarui {time}).'**
   String todayStaleNotice(String time);
+
+  /// No description provided for @summaryNoDoses.
+  ///
+  /// In id, this message translates to:
+  /// **'Belum ada dosis dijadwalkan hari ini.'**
+  String get summaryNoDoses;
 }
 
 class _AppLocalizationsDelegate

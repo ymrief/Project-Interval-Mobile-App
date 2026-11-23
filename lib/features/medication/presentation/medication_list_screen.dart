@@ -10,6 +10,10 @@ import 'package:interval_app/features/medication/presentation/dosage_form_label.
 import 'package:interval_app/features/medication/presentation/medication_list_controller.dart';
 import 'package:interval_app/l10n/app_localizations.dart';
 import 'package:material_ui/material_ui.dart';
+import 'package:interval_app/app/theme/status_colors.dart';
+import 'package:interval_app/app/theme/tokens.dart';
+import 'package:interval_app/core/widgets/icon_badge.dart';
+import 'package:interval_app/core/widgets/tinted_badge.dart';
 
 class MedicationListScreen extends ConsumerStatefulWidget {
   const MedicationListScreen({super.key});
@@ -149,6 +153,14 @@ class _MedicationListScreenState extends ConsumerState<MedicationListScreen> {
   }
 }
 
+IconData _dosageFormIcon(DosageForm form) => switch (form) {
+  DosageForm.tablet => Icons.medication_outlined,
+  DosageForm.capsule => Icons.medication_liquid_outlined,
+  DosageForm.syrup => Icons.local_drink_outlined,
+  DosageForm.drops => Icons.water_drop_outlined,
+  DosageForm.other => Icons.healing_outlined,
+};
+
 class _MedicationTile extends StatelessWidget {
   const _MedicationTile({required this.medication});
 
@@ -157,20 +169,53 @@ class _MedicationTile extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final l10n = AppLocalizations.of(context);
+    final theme = Theme.of(context);
+    final paused = StatusColors.of(context).cancelled;
     final subtitle = [
       if (medication.dosage != null) medication.dosage!,
       medication.dosageForm.label(l10n),
     ].join(' · ');
 
     return Card(
-      child: ListTile(
+      clipBehavior: Clip.antiAlias,
+      child: InkWell(
         key: Key('medication_${medication.id}'),
-        title: Text(medication.name),
-        subtitle: Text(subtitle),
-        trailing: medication.isActive
-            ? null
-            : Chip(label: Text(l10n.medicationPausedBadge)),
         onTap: () => context.push(AppRoutes.medicationDetail(medication.id)),
+        child: Padding(
+          padding: const EdgeInsets.all(AppSpacing.lg),
+          child: Row(
+            children: [
+              IconBadge(
+                icon: _dosageFormIcon(medication.dosageForm),
+                background: medication.isActive ? null : paused.container,
+                foreground: medication.isActive ? null : paused.onContainer,
+              ),
+              const SizedBox(width: AppSpacing.lg),
+              Expanded(
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    Text(medication.name, style: theme.textTheme.titleMedium, maxLines: 2),
+                    Text(
+                      subtitle,
+                      style: theme.textTheme.bodyMedium?.copyWith(color: theme.colorScheme.onSurfaceVariant),
+                    ),
+                    if (!medication.isActive) ...[
+                      const SizedBox(height: AppSpacing.sm),
+                      TintedBadge(
+                        label: l10n.medicationPausedBadge,
+                        background: paused.container,
+                        foreground: paused.onContainer,
+                        icon: Icons.pause_circle_outline,
+                      ),
+                    ],
+                  ],
+                ),
+              ),
+              const Icon(Icons.chevron_right),
+            ],
+          ),
+        ),
       ),
     );
   }

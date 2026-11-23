@@ -1,7 +1,10 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 import 'package:interval_app/app/routes.dart';
+import 'package:interval_app/app/theme/tokens.dart';
+import 'package:interval_app/core/config/server_address_dialog.dart';
 import 'package:interval_app/core/network/api_exception.dart';
+import 'package:interval_app/core/widgets/brand_mark.dart';
 import 'package:interval_app/features/auth/domain/session_state.dart';
 import 'package:interval_app/features/auth/presentation/auth_error_messages.dart';
 import 'package:interval_app/features/auth/presentation/auth_validators.dart';
@@ -62,7 +65,7 @@ class _LoginScreenState extends ConsumerState<LoginScreen> {
       body: SafeArea(
         child: Center(
           child: SingleChildScrollView(
-            padding: const EdgeInsets.all(24),
+            padding: const EdgeInsets.all(AppSpacing.xl),
             child: ConstrainedBox(
               constraints: const BoxConstraints(maxWidth: 420),
               child: AutofillGroup(
@@ -71,28 +74,29 @@ class _LoginScreenState extends ConsumerState<LoginScreen> {
                   child: Column(
                     crossAxisAlignment: CrossAxisAlignment.stretch,
                     children: [
-                      Text(
-                        l10n.appName,
-                        textAlign: TextAlign.center,
-                        style: theme.textTheme.headlineLarge,
-                      ),
-                      const SizedBox(height: 8),
+                      const Center(child: BrandMark()),
+                      const SizedBox(height: AppSpacing.sm),
                       Text(
                         l10n.authLoginTitle,
                         textAlign: TextAlign.center,
-                        style: theme.textTheme.titleMedium,
+                        style: theme.textTheme.titleMedium?.copyWith(
+                          color: theme.colorScheme.onSurfaceVariant,
+                        ),
                       ),
-                      const SizedBox(height: 24),
+                      const SizedBox(height: AppSpacing.xl),
                       if (expired) ...[
                         Container(
-                          padding: const EdgeInsets.all(12),
+                          padding: const EdgeInsets.all(AppSpacing.md),
                           decoration: BoxDecoration(
                             color: theme.colorScheme.secondaryContainer,
-                            borderRadius: BorderRadius.circular(12),
+                            borderRadius: BorderRadius.circular(AppRadius.tile),
                           ),
-                          child: Text(l10n.authSessionExpired),
+                          child: Text(
+                            l10n.authSessionExpired,
+                            style: TextStyle(color: theme.colorScheme.onSecondaryContainer),
+                          ),
                         ),
-                        const SizedBox(height: 16),
+                        const SizedBox(height: AppSpacing.lg),
                       ],
                       TextFormField(
                         key: const Key('login_email'),
@@ -100,10 +104,13 @@ class _LoginScreenState extends ConsumerState<LoginScreen> {
                         keyboardType: TextInputType.emailAddress,
                         textInputAction: TextInputAction.next,
                         autofillHints: const [AutofillHints.email],
-                        decoration: InputDecoration(labelText: l10n.authEmailLabel),
+                        decoration: InputDecoration(
+                          labelText: l10n.authEmailLabel,
+                          prefixIcon: const Icon(Icons.mail_outline),
+                        ),
                         validator: (v) => validateEmail(l10n, v),
                       ),
-                      const SizedBox(height: 16),
+                      const SizedBox(height: AppSpacing.lg),
                       PasswordField(
                         key: const Key('login_password'),
                         controller: _passwordController,
@@ -113,7 +120,7 @@ class _LoginScreenState extends ConsumerState<LoginScreen> {
                         onFieldSubmitted: (_) => _submit(),
                       ),
                       if (_error != null) ...[
-                        const SizedBox(height: 16),
+                        const SizedBox(height: AppSpacing.lg),
                         Semantics(
                           liveRegion: true,
                           child: Text(
@@ -122,7 +129,7 @@ class _LoginScreenState extends ConsumerState<LoginScreen> {
                           ),
                         ),
                       ],
-                      const SizedBox(height: 24),
+                      const SizedBox(height: AppSpacing.xl),
                       FilledButton(
                         key: const Key('login_submit'),
                         onPressed: _submitting ? null : _submit,
@@ -134,11 +141,13 @@ class _LoginScreenState extends ConsumerState<LoginScreen> {
                         )
                             : Text(l10n.authLoginButton),
                       ),
-                      const SizedBox(height: 8),
+                      const SizedBox(height: AppSpacing.sm),
                       TextButton(
                         onPressed: _submitting ? null : () => context.go(AppRoutes.register),
                         child: Text(l10n.authGoToRegister),
                       ),
+                      // Hanya di flavor dev: mengganti alamat backend tanpa membangun ulang.
+                      const ServerAddressButton(),
                     ],
                   ),
                 ),

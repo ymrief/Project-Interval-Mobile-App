@@ -9,6 +9,7 @@ import 'package:interval_app/features/auth/presentation/password_field.dart';
 import 'package:interval_app/features/auth/presentation/session_controller.dart';
 import 'package:interval_app/l10n/app_localizations.dart';
 import 'package:material_ui/material_ui.dart';
+import 'package:interval_app/core/widgets/brand_mark.dart';
 
 class RegisterScreen extends ConsumerStatefulWidget {
   const RegisterScreen({super.key});
@@ -99,6 +100,8 @@ class _RegisterScreenState extends ConsumerState<RegisterScreen> {
                   child: Column(
                     crossAxisAlignment: CrossAxisAlignment.stretch,
                     children: [
+                      const Center(child: BrandMark(size: 56, showName: false)),
+                      const SizedBox(height: 12),
                       Text(
                         l10n.authRegisterTitle,
                         textAlign: TextAlign.center,

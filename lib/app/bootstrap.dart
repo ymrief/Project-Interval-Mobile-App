@@ -2,6 +2,7 @@ import 'package:firebase_core/firebase_core.dart';
 import 'package:flutter/widgets.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:interval_app/app/app.dart';
+import 'package:interval_app/core/config/api_base_url.dart';
 import 'package:interval_app/core/config/env.dart';
 import 'package:interval_app/core/time/time_utils.dart';
 import 'package:interval_app/features/notification/application/firebase_push_messaging.dart';
@@ -24,6 +25,9 @@ Future<void> bootstrap(Env env) async {
     debugPrint('Firebase tidak aktif, notifikasi push dinonaktifkan: $e');
   }
 
+  // Alamat server yang disimpan lewat dialog dev. Prod TIDAK pernah membacanya.
+  final savedBaseUrl = env.isDev ? await SecureApiBaseUrlStore().read() : null;
+
   runApp(
     ProviderScope(
       // Riverpod 3 mengulang otomatis provider yang gagal. Untuk aplikasi ini
@@ -32,6 +36,7 @@ Future<void> bootstrap(Env env) async {
       retry: (retryCount, error) => null,
       overrides: [
         envProvider.overrideWithValue(env),
+        savedApiBaseUrlProvider.overrideWithValue(savedBaseUrl),
         if (firebaseReady) pushMessagingProvider.overrideWithValue(FirebasePushMessaging()),
         if (firebaseReady) localNotifierProvider.overrideWithValue(FlutterLocalNotifier()),
       ],
